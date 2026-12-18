@@ -1,1257 +1,1360 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LATIFSAFRUDDIN AI - AI • Kreativitas • Digital • Solusi</title>
-    <meta name="description" content="Membangun karya, solusi, dan peluang dengan AI. AI Consultant & Digital Solutions Expert.">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Script untuk Dark/Light mode tanpa kedip (FOUC) -->
-    <script>
-        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14243a">
+<meta name="description" content="LatifSafruddinAI — pusat pelatihan AI praktis bersama PT Web Digital Marketing. Belajar AI dari dasar hingga siap diterapkan untuk sekolah, lembaga, UMKM, dan personal.">
+<title>LatifSafruddinAI | Pelatihan AI Praktis</title>
+<style>
+  /* === DESIGN TOKENS: LIGHT MODE (DEFAULT) === */
+  :root {
+    --navy: #14243a;
+    --navy2: #203852;
+    --cream: #f7f3eb;
+    --soft-bg: #f0ebe2;
+    --paper: #fffdf8;
+    --gold: #c49a58;
+    --gold-text: #9a7139;
+    --ink: #263244;
+    --heading: #14243a;
+    --muted: #687487;
+    --line: #e8e0d3;
+    --card-hover-border: #d5bd96;
+    --header-bg: rgba(20, 36, 58, 0.96);
+    --art-grad: linear-gradient(145deg, #e8dfcf, #fdfaf3);
+    --art-border: #e4d8c5;
+    --art-watermark: rgba(20, 36, 58, 0.08);
+    --icon-bg: #f2eadc;
+    --shadow-card: 0 16px 35px rgba(34, 44, 58, 0.08);
+    --white: #fff;
+  }
 
-    <!-- Tailwind Configuration -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        primary: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            900: '#1e3a8a',
-                        },
-                        dark: {
-                            bg: '#0f172a',
-                            surface: '#1e293b',
-                            border: '#334155'
-                        }
-                    },
-                    animation: {
-                        'gradient-x': 'gradient-x 3s ease infinite',
-                    },
-                    keyframes: {
-                        'gradient-x': {
-                            '0%, 100%': {
-                                'background-size': '200% 200%',
-                                'background-position': 'left center'
-                            },
-                            '50%': {
-                                'background-size': '200% 200%',
-                                'background-position': 'right center'
-                            },
-                        },
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        body {
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-        .glass-nav {
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        .gradient-text {
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-image: linear-gradient(to right, #3b82f6, #8b5cf6, #3b82f6);
-        }
-        .card-hover {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card-hover:hover {
-            transform: translateY(-5px);
-        }
-        .lang-dropdown {
-            display: none;
-        }
-        .lang-group:hover .lang-dropdown {
-            display: block;
-        }
-        #mobile-menu {
-            transition: max-height 0.3s ease-in-out;
-            max-height: 0;
-            overflow: hidden;
-        }
-        #mobile-menu.open {
-            max-height: 800px;
-        }
-    </style>
+  /* === DESIGN TOKENS: DARK MODE === */
+  [data-theme="dark"] {
+    --cream: #0e1726;
+    --soft-bg: #131f33;
+    --paper: #19263c;
+    --ink: #e2e8f0;
+    --heading: #f8fafc;
+    --muted: #94a3b8;
+    --line: #283852;
+    --card-hover-border: #c49a58;
+    --gold-text: #e5c28a;
+    --header-bg: rgba(11, 20, 34, 0.95);
+    --art-grad: linear-gradient(145deg, #1b2a42, #101929);
+    --art-border: #2c3e5a;
+    --art-watermark: rgba(196, 154, 88, 0.08);
+    --icon-bg: rgba(196, 154, 88, 0.16);
+    --shadow-card: 0 16px 35px rgba(0, 0, 0, 0.35);
+  }
+
+  /* === DESIGN TOKENS: DARK MODE === */
+  [data-theme="dark"] {
+    --cream: #0d0b1e;
+    --soft-bg: #14102b;
+    --paper: #1a1638;
+    --ink: #e5e7f5;
+    --heading: #ffffff;
+    --muted: #a6b0cf;
+    --line: #2d2757;
+    --card-hover-border: #f59e0b;
+    --gold-text: #fbbf24;
+    --header-bg: rgba(12, 10, 28, 0.95);
+    --art-grad: linear-gradient(135deg, #21153b, #12203f, #102a2e);
+    --art-border: #3d3373;
+    --art-watermark: rgba(251, 191, 36, 0.08);
+    --icon-bg: linear-gradient(135deg, rgba(239, 68, 68, 0.22), rgba(245, 158, 11, 0.22), rgba(59, 130, 246, 0.22));
+    --shadow-card: 0 16px 35px rgba(0, 0, 0, 0.42);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.65;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1140px, 92%); margin: auto; }
+
+  /* === HEADER & NAVIGATION === */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--header-bg);
+    backdrop-filter: blur(12px);
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .nav {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    flex-shrink: 0;
+  }
+  .brand-logo {
+    height: 46px;
+    width: auto;
+    max-width: 210px;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+  }
+  .brand-fallback {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .mark {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--gold);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 21px;
+  }
+  .brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    color: #d6c6a9;
+    font-weight: 600;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 13px;
+    color: #e7eaf0;
+  }
+  .links a { transition: color 0.2s; }
+  .links a:hover { color: #e6c58e; }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  /* Language & Theme Toggle Buttons */
+  .ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8f5ef;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .ctrl-btn:hover {
+    background: rgba(196, 154, 88, 0.22);
+    border-color: var(--gold);
+    color: #fff;
+  }
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 2px;
+    height: 36px;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 0 10px;
+    height: 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    color: #14243a;
+  }
+
+  .nav-cta, .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #17263a;
+    font-size: 13px;
+    font-weight: 800;
+    border: 1px solid var(--gold);
+    transition: 0.2s ease;
+    cursor: pointer;
+  }
+  .btn { padding: 12px 19px; }
+  .nav-cta:hover, .btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+  /* === HERO === */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #14243a 0%, #203852 65%, #30475b 100%);
+    color: white;
+    padding: 92px 0 86px;
+  }
+  [data-theme="dark"] .hero {
+    background: linear-gradient(115deg, #0b1422 0%, #14243a 65%, #1d3147 100%);
+  }
+  .hero:before, .hero:after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(196, 154, 88, 0.24);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero:before {
+    width: 520px;
+    height: 520px;
+    right: -150px;
+    top: -220px;
+  }
+  .hero:after {
+    width: 360px;
+    height: 360px;
+    right: -70px;
+    top: -140px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 55px;
+    position: relative;
+    z-index: 1;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #e4c48f;
+    font-size: 11px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    font-weight: 800;
+  }
+  .eyebrow:before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 6vw, 66px);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -1.5px;
+    margin: 22px 0;
+  }
+  .hero h1 em { font-style: normal; color: #e5c28a; }
+  .hero p { max-width: 610px; color: #d6deea; font-size: 16px; margin: 0 0 30px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 19px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    transition: 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+  .hero-card {
+    background: rgba(255, 253, 248, 0.08);
+    border: 1px solid rgba(228, 196, 143, 0.38);
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(8px);
+  }
+  .hero-card .seal {
+    width: 58px;
+    height: 58px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #e8c995;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 22px;
+  }
+  .hero-card h3 { font: 500 25px Georgia, serif; margin: 0 0 10px; }
+  .hero-card p { font-size: 13px; margin: 0; color: #d7dfeb; }
+  .mini-list { display: grid; gap: 12px; margin-top: 24px; }
+  .mini-list div { display: flex; align-items: center; gap: 11px; font-size: 13px; color: #f1eee7; }
+  .check {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(196, 154, 88, 0.2);
+    color: #edca91;
+    font-size: 12px;
+  }
+
+  /* === TRUST BAR === */
+  .trust {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+  .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 23px 0; }
+  .trust-item { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: left; }
+  .trust-icon { font-size: 22px; color: var(--gold); }
+  .trust-item strong { display: block; font-size: 13px; color: var(--heading); }
+  .trust-item span { display: block; font-size: 11px; color: var(--muted); }
+
+  /* === SECTIONS === */
+  section { padding: 82px 0; transition: background-color 0.25s ease; }
+  .section-head { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+  .kicker { color: var(--gold-text); text-transform: uppercase; letter-spacing: 2px; font-weight: 800; font-size: 10px; }
+  .section-head h2 { font: 500 clamp(30px, 4vw, 43px)/1.15 Georgia, serif; color: var(--heading); margin: 12px 0; }
+  .section-head p { color: var(--muted); font-size: 14px; margin: 0; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+  .about-art {
+    min-height: 360px;
+    border-radius: 24px;
+    background: var(--art-grad);
+    border: 1px solid var(--art-border);
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+  }
+  .about-art:before {
+    content: "AI";
+    font: italic 190px Georgia, serif;
+    color: var(--art-watermark);
+    position: absolute;
+  }
+  .art-box {
+    position: relative;
+    background: #14243a;
+    color: white;
+    padding: 32px;
+    border-radius: 18px;
+    width: min(82%, 340px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(196, 154, 88, 0.28);
+  }
+  .partner-logo {
+    width: 82px;
+    height: 82px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #000;
+    display: block;
+  }
+  .art-box small { color: #e4c48f; letter-spacing: 2px; font-size: 10px; font-weight: 700; }
+  .art-box strong { display: block; font: 500 28px Georgia, serif; margin: 10px 0; }
+  .art-box span { font-size: 12px; color: #d7dfeb; }
+  .about-copy h2 { font: 500 38px/1.15 Georgia, serif; color: var(--heading); margin: 12px 0 18px; }
+  .about-copy p { font-size: 14px; color: var(--muted); }
+  .ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 23px; }
+  .ticks span { font-size: 12px; font-weight: 700; color: var(--heading); }
+  .ticks span:before { content: "✓"; color: var(--gold-text); margin-right: 8px; }
+
+  .soft { background: var(--soft-bg); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 25px;
+    transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s, background-color 0.25s;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-card);
+    border-color: var(--card-hover-border);
+  }
+  .card-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    background: var(--icon-bg);
+    color: var(--gold-text);
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+  }
+  .card h3 { font: 500 22px Georgia, serif; color: var(--heading); margin: 18px 0 8px; }
+  .card p { font-size: 13px; color: var(--muted); margin: 0; }
+  .card {
+    display: flex;
+    flex-direction: column;
+  }
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 18px;
+    color: var(--gold-text);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .card-link:hover {
+    transform: translateX(4px);
+    opacity: 0.85;
+  }
+  .tag {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--gold-text);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 800;
+  }
+
+  .path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: step; }
+  .step { padding: 0 22px; position: relative; border-left: 1px solid var(--line); counter-increment: step; }
+  .step:first-child { border: 0; }
+  .step:before { content: "0" counter(step); font: 500 28px Georgia, serif; color: var(--gold); }
+  .step h3 { font: 500 19px Georgia, serif; color: var(--heading); margin: 12px 0 7px; }
+  .step p { font-size: 12px; color: var(--muted); margin: 0; }
+
+  .audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+  .audience {
+    padding: 20px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+    transition: background-color 0.25s, border-color 0.25s;
+  }
+  .audience b { display: block; font: 500 18px Georgia, serif; color: var(--heading); margin: 8px 0 3px; }
+  .audience span { font-size: 11px; color: var(--muted); }
+  .audience i { font-style: normal; font-size: 23px; }
+
+  /* === TESTIMONIALS SECTION === */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .testi-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s, background-color 0.25s;
+  }
+  .testi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+    border-color: var(--card-hover-border);
+  }
+  .testi-stars {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+  .testi-text {
+    font-size: 13px;
+    color: var(--ink);
+    margin: 0;
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .testi-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--icon-bg);
+    color: var(--gold-text);
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    font: 700 15px Georgia, serif;
+    flex-shrink: 0;
+  }
+  .testi-author strong {
+    display: block;
+    font-size: 13px;
+    color: var(--heading);
+  }
+  .testi-author span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* === TRAINER / SPEAKER SECTION === */
+  .trainer-card {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 44px;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: var(--shadow-card);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+  .trainer-photo-wrap {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #14243a, #203852);
+    border: 1px solid rgba(196, 154, 88, 0.35);
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+  }
+  .trainer-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .trainer-badge {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: rgba(20, 36, 58, 0.9);
+    color: #e4c48f;
+    border: 1px solid rgba(196, 154, 88, 0.5);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(6px);
+  }
+  .trainer-info h2 {
+    font: 500 clamp(28px, 3.5vw, 38px)/1.15 Georgia, serif;
+    color: var(--heading);
+    margin: 10px 0 6px;
+  }
+  .trainer-role {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--gold-text);
+    margin-bottom: 16px;
+  }
+  .trainer-info p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  .trainer-quote {
+    border-left: 3px solid var(--gold);
+    padding: 8px 0 8px 16px;
+    margin: 0 0 22px;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--heading);
+  }
+  .trainer-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .skill-pill {
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--icon-bg);
+    color: var(--gold-text);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid var(--line);
+  }
+  .trainer-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .t-stat strong {
+    display: block;
+    font: 700 22px Inter, sans-serif;
+    color: var(--heading);
+  }
+  .t-stat span {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .cta { background: var(--navy); color: white; padding: 66px 0; }
+  [data-theme="dark"] .cta { background: #0f1c2e; border-top: 1px solid var(--line); }
+  .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+  .cta h2 { font: 500 clamp(28px, 4vw, 40px)/1.15 Georgia, serif; margin: 10px 0; }
+  .cta p { color: #d2dbe7; font-size: 13px; margin: 0; max-width: 620px; }
+  .cta .eyebrow { color: #e4c48f; }
+
+  .faq { max-width: 790px; margin: auto; }
+  .faq details {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 17px 20px;
+    margin: 10px 0;
+    transition: background-color 0.25s, border-color 0.25s;
+  }
+  .faq summary { cursor: pointer; font-weight: 750; font-size: 13px; color: var(--heading); }
+  .faq details p { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+
+  footer { background: #0b1422; color: #d7dfeb; padding: 42px 0 22px; }
+  .foot-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 35px; }
+  .foot-brand { font: 500 25px Georgia, serif; color: white; }
+  .foot-grid p, .foot-grid a { font-size: 12px; color: #b9c4d2; }
+  .foot-grid h4 { font-size: 12px; color: #e5c28a; letter-spacing: 1px; text-transform: uppercase; }
+  .foot-grid a { display: block; margin: 8px 0; }
+  .foot-grid a:hover { color: #fff; }
+  .copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 30px;
+    padding-top: 18px;
+    font-size: 10px;
+    color: #8f9cad;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 980px) {
+    .nav-cta { display: none; }
+    .links {
+      display: none;
+      position: absolute;
+      top: 76px;
+      left: 0;
+      right: 0;
+      background: #14243a;
+      padding: 18px 5%;
+      flex-direction: column;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .links.open { display: flex; }
+    .menu { display: block; }
+  }
+  @media (max-width: 850px) {
+    .hero-grid, .about-grid, .trainer-card { grid-template-columns: 1fr; }
+    .trainer-card { padding: 26px; gap: 28px; }
+    .hero { padding: 70px 0; }
+    .hero-card { max-width: 520px; }
+    .cards, .testi-grid { grid-template-columns: repeat(2, 1fr); }
+    .path { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+    .step:nth-child(3) { border-left: 0; }
+    .audience-grid { grid-template-columns: repeat(2, 1fr); }
+    .cta-inner { align-items: flex-start; flex-direction: column; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .foot-grid > div:first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .brand-logo { height: 34px; max-width: 145px; }
+    .ctrl-btn { padding: 0 8px; height: 32px; }
+    .lang-switch { height: 32px; }
+    .lang-btn { height: 26px; padding: 0 7px; font-size: 10px; }
+    section { padding: 62px 0; }
+    .trust-row { grid-template-columns: 1fr; gap: 14px; }
+    .trust-item { justify-content: flex-start; }
+    .cards, .testi-grid { grid-template-columns: 1fr; }
+    .path { grid-template-columns: 1fr; }
+    .step { border-left: 0; padding: 0 0 0 4px; }
+    .audience-grid { grid-template-columns: 1fr 1fr; }
+    .trainer-stats { grid-template-columns: repeat(2, 1fr); }
+    .ticks { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .foot-grid > div:first-child { grid-column: auto; }
+    .hero h1 { font-size: 40px; }
+  }
+</style>
 </head>
-<body class="bg-gray-50 text-gray-900 dark:bg-dark-bg dark:text-gray-100 antialiased selection:bg-primary-500 selection:text-white flex flex-col min-h-screen">
+<body>
 
-<!-- Custom Modal -->
-<div id="custom-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
-    <div class="bg-white dark:bg-dark-surface rounded-2xl p-6 max-w-md w-full mx-4 shadow-2xl border border-gray-100 dark:border-dark-border transform scale-95 transition-transform duration-300" id="modal-container">
-        <div class="flex items-center gap-3 mb-4">
-            <div id="modal-icon" class="w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-lg">
-                <i class="fas fa-info-circle"></i>
-            </div>
-            <h3 id="modal-title" class="text-lg font-bold">Informasi</h3>
-        </div>
-        <p id="modal-message" class="text-gray-600 dark:text-gray-300 mb-6 text-sm leading-relaxed"></p>
-        <div id="modal-input-container" class="mb-6 hidden">
-            <input type="password" id="modal-password-input" placeholder="Masukkan password webinar..." class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-dark-border bg-gray-50 dark:bg-dark-bg focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm">
-        </div>
-        <div class="flex justify-end gap-3">
-            <button id="modal-cancel-btn" onclick="closeModal()" class="px-5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 font-medium text-sm transition-colors hidden">Batal</button>
-            <button id="modal-submit-btn" onclick="modalSubmitAction()" class="px-5 py-2 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-medium text-sm transition-colors shadow-lg shadow-primary-500/20">Mengerti</button>
-        </div>
+<header>
+  <div class="wrap nav">
+    <!-- Logo di pojok kiri atas -->
+    <a class="brand" href="#beranda" aria-label="LatifSafruddinAI Beranda">
+      <img src="logo latifai_2.webp" alt="LatifSafruddinAI Logo" class="brand-logo"
+           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <span class="brand-fallback" style="display:none;">
+        <span class="mark">LS</span>
+        <span>LatifSafruddinAI<small>AI TRAINING & DIGITAL SKILLS</small></span>
+      </span>
+    </a>
+
+    <nav class="links" id="navLinks">
+      <a href="#tentang" data-i18n="navAbout">Tentang</a>
+      <a href="#program" data-i18n="navProgram">Program</a>
+      <a href="#pemateri" data-i18n="navTrainer">Pemateri</a>
+      <a href="#metode" data-i18n="navMethod">Metode Belajar</a>
+      <a href="#testimoni" data-i18n="navTesti">Testimoni</a>
+      <a href="#kontak" data-i18n="navContact">Kontak</a>
+    </nav>
+
+    <div class="nav-controls">
+      <!-- Switcher Bahasa ID / EN -->
+      <div class="lang-switch" role="group" aria-label="Pilih Bahasa">
+        <button type="button" class="lang-btn active" id="btnID" onclick="setLanguage('id')">ID</button>
+        <button type="button" class="lang-btn" id="btnEN" onclick="setLanguage('en')">EN</button>
+      </div>
+
+      <!-- Tombol Mode Gelap / Terang -->
+      <button type="button" class="ctrl-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Ubah mode gelap atau terang" title="Gelap / Terang">
+        <span id="themeIcon">🌙</span>
+      </button>
+
+      <a class="nav-cta" href="https://wa.me/628551236277?text=Halo%20PT%20Web%20Digital%20Marketing%2C%20saya%20ingin%20bertanya%20tentang%20pelatihan%20AI." data-i18n="navCta">Konsultasi Pelatihan ↗</a>
+      <button class="menu" aria-label="Buka menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
     </div>
-</div>
-
-<!-- Header / Navigation -->
-<header class="fixed w-full top-0 z-40 glass-nav bg-white/85 dark:bg-dark-bg/85 border-b border-gray-200 dark:border-dark-border transition-colors duration-300">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-20">
-            <!-- Logo Section -->
-            <div class="flex-shrink-0 flex items-center">
-                <a href="#beranda" class="flex items-center gap-3 group">
-                    <img src="logone.png" alt="LATIFSAFRUDDIN AI Logo" class="h-11 sm:h-14 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.src='https://placehold.co/180x50/1e293b/ffffff?text=LS+LATIF+AI'">
-                </a>
-            </div>
-
-            <!-- Desktop Menu -->
-            <nav class="hidden xl:flex space-x-1 items-center">
-                <a href="#beranda" class="px-3 py-2 rounded-md text-xs font-semibold hover:bg-gray-100 dark:hover:bg-dark-surface transition-colors" data-i18n="nav_home">BERANDA</a>
-                <a href="#karya" class="px-3 py-2 rounded-md text-xs font-semibold hover:bg-gray-100 dark:hover:bg-dark-surface transition-colors" data-i18n="nav_works">KARYA AI</a>
-                <a href="#video" class="px-3 py-2 rounded-md text-xs font-semibold hover:bg-gray-100 dark:hover:bg-dark-surface transition-colors" data-i18n="nav_video">VIDEO AI</a>
-                <a href="#tools" class="px-3 py-2 rounded-md text-xs font-semibold hover:bg-gray-100 dark:hover:bg-dark-surface transition-colors" data-i18n="nav_tools">TOOLS AI</a>
-                <a href="#belajar" class="px-3 py-2 rounded-md text-xs font-semibold hover:bg-gray-100 dark:hover:bg-dark-surface transition-colors" data-i18n="nav_learn">BELAJAR</a>
-                <a href="#jasa" class="px-3 py-2 rounded-md text-xs font-semibold hover:bg-gray-100 dark:hover:bg-dark-surface transition-colors" data-i18n="nav_services">JASA AI</a>
-                <a href="#portfolio" class="px-3 py-2 rounded-md text-xs font-semibold hover:bg-gray-100 dark:hover:bg-dark-surface transition-colors" data-i18n="nav_portfolio">PORTFOLIO</a>
-                <a href="#produk" class="px-3 py-2 rounded-md text-xs font-semibold hover:bg-gray-100 dark:hover:bg-dark-surface transition-colors" data-i18n="nav_products">PRODUK</a>
-                <a href="https://lynk.id/latifsafruddin" target="_blank" class="px-3 py-2 rounded-md text-xs font-semibold text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/35 transition-colors flex items-center gap-1">Lynk.id <i class="fas fa-external-link-alt text-[10px]"></i></a>
-            </nav>
-
-            <!-- Controls (Theme & Lang) -->
-            <div class="hidden xl:flex items-center space-x-3">
-                <!-- Theme Toggle Button -->
-                <button id="theme-toggle" class="relative w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 dark:bg-dark-surface dark:hover:bg-gray-700 transition-all duration-300 focus:outline-none overflow-hidden" aria-label="Toggle Dark Mode">
-                    <i class="fas fa-moon absolute transition-all duration-300 transform dark:translate-y-8 dark:opacity-0 text-gray-600"></i>
-                    <i class="fas fa-sun absolute transition-all duration-300 transform -translate-y-8 opacity-0 dark:translate-y-0 dark:opacity-100 text-yellow-400"></i>
-                </button>
-
-                <!-- Language Selector -->
-                <div class="relative lang-group">
-                    <button class="flex items-center gap-1 p-2 rounded-md hover:bg-gray-100 dark:hover:bg-dark-surface transition-colors font-medium text-sm">
-                        <i class="fas fa-globe text-gray-500 dark:text-gray-400"></i>
-                        <span id="current-lang">ID</span>
-                        <i class="fas fa-chevron-down text-xs ml-1"></i>
-                    </button>
-                    <div class="lang-dropdown absolute right-0 mt-2 w-36 bg-white dark:bg-dark-surface rounded-md shadow-lg border border-gray-100 dark:border-dark-border py-1 z-50">
-                        <button onclick="setLanguage('id')" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700">Indonesia</button>
-                        <button onclick="setLanguage('en')" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700">English</button>
-                        <button onclick="setLanguage('ar')" class="block w-full text-left px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700">العربية</button>
-                    </div>
-                </div>
-                
-                <!-- Contact CTA -->
-                <a href="#kontak" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors shadow-lg shadow-primary-500/30" data-i18n="nav_contact">KONTAK</a>
-            </div>
-
-            <!-- Mobile menu button -->
-            <div class="flex items-center xl:hidden gap-2">
-                <button id="theme-toggle-mobile" class="relative w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 dark:bg-dark-surface dark:hover:bg-gray-700 transition-all duration-300 focus:outline-none overflow-hidden" aria-label="Toggle Dark Mode">
-                    <i class="fas fa-moon absolute transition-all duration-300 transform dark:translate-y-8 dark:opacity-0 text-gray-600"></i>
-                    <i class="fas fa-sun absolute transition-all duration-300 transform -translate-y-8 opacity-0 dark:translate-y-0 dark:opacity-100 text-yellow-400"></i>
-                </button>
-                <button id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 dark:hover:bg-dark-surface focus:outline-none">
-                    <i class="fas fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile Menu Panel -->
-    <div id="mobile-menu" class="xl:hidden bg-white dark:bg-dark-bg border-b border-gray-200 dark:border-dark-border shadow-lg">
-        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
-            <a href="#beranda" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-dark-surface" data-i18n="nav_home">BERANDA</a>
-            <a href="#karya" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-dark-surface" data-i18n="nav_works">KARYA AI</a>
-            <a href="#video" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-dark-surface" data-i18n="nav_video">VIDEO AI</a>
-            <a href="#tools" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-dark-surface" data-i18n="nav_tools">TOOLS AI</a>
-            <a href="#belajar" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-dark-surface" data-i18n="nav_learn">BELAJAR</a>
-            <a href="#jasa" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-dark-surface" data-i18n="nav_services">JASA AI</a>
-            <a href="#portfolio" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-dark-surface" data-i18n="nav_portfolio">PORTFOLIO</a>
-            <a href="#produk" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-dark-surface" data-i18n="nav_products">PRODUK</a>
-            <a href="https://lynk.id/latifsafruddin" target="_blank" class="mobile-nav-link block px-3 py-2 rounded-md text-base font-medium text-primary-600 dark:text-primary-400">Lynk.id Linktree</a>
-            
-            <div class="border-t border-gray-200 dark:border-dark-border my-2 pt-2">
-                <p class="px-3 text-xs text-gray-500 uppercase tracking-wider mb-2">Bahasa / Language</p>
-                <div class="flex gap-2 px-3">
-                    <button onclick="setLanguage('id')" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-dark-surface dark:hover:bg-gray-700 rounded text-sm font-medium transition-colors">ID</button>
-                    <button onclick="setLanguage('en')" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-dark-surface dark:hover:bg-gray-700 rounded text-sm font-medium transition-colors">EN</button>
-                    <button onclick="setLanguage('ar')" class="px-3 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-dark-surface dark:hover:bg-gray-700 rounded text-sm font-medium transition-colors">AR</button>
-                </div>
-            </div>
-            
-            <a href="#kontak" class="mobile-nav-link mt-2 block w-full text-center bg-primary-600 text-white px-4 py-2 rounded-md font-medium" data-i18n="nav_contact">KONTAK</a>
-        </div>
-    </div>
+  </div>
 </header>
 
-<main class="flex-grow pt-20">
-    
-    <!-- Hero Banner Showcase Section -->
-    <section id="beranda" class="relative pt-12 pb-24 flex items-center justify-center overflow-hidden min-h-[92vh] bg-gradient-to-b from-[#0b1329] via-[#0f172a] to-[#1e1b4b] text-white">
-        <div class="absolute inset-0 pointer-events-none z-0 opacity-40">
-            <div class="absolute top-10 left-1/4 w-96 h-96 bg-primary-500/20 rounded-full blur-3xl"></div>
-            <div class="absolute bottom-10 right-1/4 w-[30rem] h-[30rem] bg-purple-600/20 rounded-full blur-3xl"></div>
+<main>
+  <section class="hero" id="beranda">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" data-i18n="heroEyebrow">Belajar AI • Berkarya • Bertumbuh</div>
+        <h1 data-i18n-html="heroTitle">Ubah Ide Menjadi <em>Karya Nyata</em> dengan AI.</h1>
+        <p data-i18n="heroDesc">Pelatihan kecerdasan buatan yang praktis, mudah dipahami, dan bisa langsung diterapkan untuk pekerjaan, pendidikan, usaha, serta pengembangan diri.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://wa.me/628551236277?text=Halo%2C%20saya%20tertarik%20mengikuti%20pelatihan%20AI%20LatifSafruddinAI.">
+            <span data-i18n="heroBtnPrimary">Mulai Konsultasi</span> <span>↗</span>
+          </a>
+          <a class="btn-outline" href="#program" data-i18n="heroBtnSecondary">Jelajahi Program</a>
         </div>
-
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="max-w-6xl mx-auto bg-slate-900/60 backdrop-blur-xl border border-blue-500/30 rounded-3xl p-6 sm:p-12 shadow-2xl">
-                <div class="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-                    
-                    <!-- Left: Brand Text & Tagline -->
-                    <div class="w-full lg:w-3/5 text-center lg:text-left space-y-6">
-                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-bold tracking-widest uppercase">
-                            <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-                            <span data-i18n="hero_badge">AI • KREATIVITAS • DIGITAL • SOLUSI</span>
-                        </div>
-                        
-                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
-                            LATIFSAFRUDDIN <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400">AI</span>
-                        </h1>
-                        
-                        <p class="text-lg sm:text-xl text-blue-200/90 font-medium tracking-wide">
-                            Membangun Karya, Solusi & Peluang dengan AI
-                        </p>
-                        
-                        <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-3 text-xs sm:text-sm font-semibold">
-                            <span class="px-3 py-1.5 rounded-lg bg-blue-900/50 border border-blue-600/40 text-blue-200">🤖 AI Consultant</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-purple-900/50 border border-purple-600/40 text-purple-200">🚀 Digital Solutions</span>
-                            <span class="px-3 py-1.5 rounded-lg bg-cyan-900/50 border border-cyan-600/40 text-cyan-200">💡 Prompt Engineer</span>
-                        </div>
-                        
-                        <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                            <a href="https://lynk.id/latifsafruddin" target="_blank" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm transition-all shadow-lg shadow-blue-500/30 flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
-                                <i class="fas fa-link"></i> Lynk.id Ecosystem
-                            </a>
-                            <a href="https://wa.me/628551236277" target="_blank" class="px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
-                                <i class="fab fa-whatsapp text-green-400 text-lg"></i> <span data-i18n="btn_consult_text">Konsultasi AI</span>
-                            </a>
-                        </div>
-
-                        <div class="pt-2 flex items-center justify-center lg:justify-start gap-4 text-gray-400 text-sm">
-                            <span class="text-xs uppercase tracking-wider text-gray-400">Social:</span>
-                            <a href="https://youtube.com/@latifsafruddinAI" target="_blank" class="hover:text-red-500 transition-colors"><i class="fab fa-youtube text-lg"></i></a>
-                            <a href="https://tiktok.com/@latifsafruddinAI" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-tiktok text-lg"></i></a>
-                            <a href="https://instagram.com/latifsafruddinAI" target="_blank" class="hover:text-pink-500 transition-colors"><i class="fab fa-instagram text-lg"></i></a>
-                            <span class="text-xs font-mono text-blue-300">/ latifsafruddinAI</span>
-                        </div>
-                    </div>
-
-                    <!-- Right: Official Portrait Banner Image Slider -->
-                    <div class="w-full lg:w-2/5 flex justify-center">
-                        <div class="relative group w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl border-2 border-blue-500/30 bg-slate-800/80 aspect-[4/5] sm:aspect-auto sm:h-[480px]">
-                            <!-- Slider Container -->
-                            <div id="profile-slider" class="relative w-full h-full min-h-[420px] overflow-hidden">
-                                <!-- Slides -->
-                                <div class="profile-slide absolute inset-0 transition-opacity duration-700 opacity-100 z-10">
-                                    <img src="profil1.jpeg" alt="Latif Safruddin AI 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/1e293b/3b82f6?text=Latif+Safruddin+1'">
-                                </div>
-                                <div class="profile-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0">
-                                    <img src="profil 2.jpeg" alt="Latif Safruddin AI 2" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/1e293b/3b82f6?text=Latif+Safruddin+2'">
-                                </div>
-                                <div class="profile-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0">
-                                    <img src="profil 3.jpg" alt="Latif Safruddin AI 3" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/1e293b/3b82f6?text=Latif+Safruddin+3'">
-                                </div>
-                                <div class="profile-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0">
-                                    <img src="profil 4.jpg" alt="Latif Safruddin AI 4" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/1e293b/3b82f6?text=Latif+Safruddin+4'">
-                                </div>
-                                <div class="profile-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0">
-                                    <img src="profil 5.jpg" alt="Latif Safruddin AI 5" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/1e293b/3b82f6?text=Latif+Safruddin+5'">
-                                </div>
-                                <div class="profile-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0">
-                                    <img src="profil 6.jpg" alt="Latif Safruddin AI 6" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/1e293b/3b82f6?text=Latif+Safruddin+6'">
-                                </div>
-                                <div class="profile-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0">
-                                    <img src="profil 7 (1).jpg" alt="Latif Safruddin AI 7" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/1e293b/3b82f6?text=Latif+Safruddin+7'">
-                                </div>
-                                <div class="profile-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0">
-                                    <img src="profil 7 (2).jpg" alt="Latif Safruddin AI 8" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/1e293b/3b82f6?text=Latif+Safruddin+8'">
-                                </div>
-                                <div class="profile-slide absolute inset-0 transition-opacity duration-700 opacity-0 z-0">
-                                    <img src="profil 7 (3).jpg" alt="Latif Safruddin AI 9" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/1e293b/3b82f6?text=Latif+Safruddin+9'">
-                                </div>
-
-                                <!-- Overlay Gradient & Caption -->
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex flex-col justify-end p-6 z-20 pointer-events-none">
-                                    <p class="text-white font-bold text-lg flex items-center gap-2">
-                                        <span>Latif Safruddin</span>
-                                        <span class="text-xs font-normal text-blue-400 bg-blue-950/80 px-2 py-0.5 rounded-full border border-blue-500/30">AI Creator</span>
-                                    </p>
-                                    <p class="text-blue-300 text-xs italic mt-0.5">"Create, Innovate, Inspire"</p>
-                                </div>
-
-                                <!-- Prev & Next Nav Buttons -->
-                                <button onclick="changeProfileSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/60 hover:bg-slate-900/90 text-white flex items-center justify-center border border-white/20 transition-all z-30 focus:outline-none backdrop-blur-sm shadow-md" aria-label="Previous Slide">
-                                    <i class="fas fa-chevron-left text-xs"></i>
-                                </button>
-                                <button onclick="changeProfileSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/60 hover:bg-slate-900/90 text-white flex items-center justify-center border border-white/20 transition-all z-30 focus:outline-none backdrop-blur-sm shadow-md" aria-label="Next Slide">
-                                    <i class="fas fa-chevron-right text-xs"></i>
-                                </button>
-
-                                <!-- Slider Dot Indicators -->
-                                <div id="profile-dots" class="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5 z-30"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
+      </div>
+      <aside class="hero-card">
+        <div class="seal">AI</div>
+        <h3 data-i18n="heroCardTitle">Teknologi yang terasa dekat.</h3>
+        <p data-i18n="heroCardDesc">Kami mendampingi peserta memahami dan menggunakan AI secara bertahap—mulai dari dasar hingga menghasilkan karya yang bermanfaat.</p>
+        <div class="mini-list">
+          <div><span class="check">✓</span> <span data-i18n="heroCardItem1">Materi dari dasar, bahasa sederhana</span></div>
+          <div><span class="check">✓</span> <span data-i18n="heroCardItem2">Praktik langsung dengan contoh nyata</span></div>
+          <div><span class="check">✓</span> <span data-i18n="heroCardItem3">Cocok untuk individu dan organisasi</span></div>
         </div>
-    </section>
+      </aside>
+    </div>
+  </section>
 
-    <!-- Karya AI Section -->
-    <section id="karya" class="py-24 bg-white dark:bg-dark-bg border-t border-gray-200 dark:border-dark-border">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-xs font-bold tracking-widest text-primary-600 uppercase mb-2" data-i18n="section_works_sub">SHOWCASE</h2>
-                <h3 class="text-3xl md:text-5xl font-bold mb-4" data-i18n="section_works_title">Karya AI</h3>
-                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg" data-i18n="section_works_desc">Eksplorasi berbagai project seni visual dan kreasi digital menggunakan kecerdasan buatan.</p>
-            </div>
+  <div class="trust">
+    <div class="wrap trust-row">
+      <div class="trust-item"><span class="trust-icon">✦</span><div><strong data-i18n="trust1Title">Praktis dan aplikatif</strong><span data-i18n="trust1Desc">Belajar sambil menghasilkan karya</span></div></div>
+      <div class="trust-item"><span class="trust-icon">⌘</span><div><strong data-i18n="trust2Title">Ramah untuk pemula</strong><span data-i18n="trust2Desc">Tidak harus mahir teknologi</span></div></div>
+      <div class="trust-item"><span class="trust-icon">◎</span><div><strong data-i18n="trust3Title">Berorientasi kebutuhan</strong><span data-i18n="trust3Desc">Materi menyesuaikan tujuan peserta</span></div></div>
+    </div>
+  </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                <div class="bg-gray-50 dark:bg-dark-surface rounded-3xl p-8 border border-gray-200 dark:border-dark-border shadow-lg card-hover">
-                    <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-5">
-                        <i class="fas fa-palette"></i>
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Visual Art & Desain AI</h4>
-                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-5 leading-relaxed">
-                        Ilustrasi digital, poster kampanye, dan identitas visual modern yang dihasilkan dengan teknik prompt engineering presisi.
-                    </p>
-                    <a href="https://instagram.com/latifsafruddinAI" target="_blank" class="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 font-semibold text-sm hover:underline">
-                        Lihat Galeri Instagram <i class="fas fa-arrow-right text-xs"></i>
-                    </a>
-                </div>
-
-                <div class="bg-gray-50 dark:bg-dark-surface rounded-3xl p-8 border border-gray-200 dark:border-dark-border shadow-lg card-hover">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-5">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Web Apps & Sistem AI</h4>
-                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-5 leading-relaxed">
-                        Pengembangan aplikasi web interaktif, generator prompt otomatis, dan sistem informasi berbasis kecerdasan buatan.
-                    </p>
-                    <a href="#portfolio" class="inline-flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold text-sm hover:underline">
-                        Lihat Portfolio Web <i class="fas fa-arrow-right text-xs"></i>
-                    </a>
-                </div>
-
-                <div class="bg-gray-50 dark:bg-dark-surface rounded-3xl p-8 border border-gray-200 dark:border-dark-border shadow-lg card-hover">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xl mb-5">
-                        <i class="fas fa-book-open"></i>
-                    </div>
-                    <h4 class="text-xl font-bold mb-2">Konten Edukasi & Dakwah</h4>
-                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-5 leading-relaxed">
-                        Inovasi pemanfaatan teknologi AI untuk literasi digital, edukasi masyarakat, serta media dakwah yang inspiratif.
-                    </p>
-                    <a href="https://youtube.com/@latifsafruddinAI" target="_blank" class="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold text-sm hover:underline">
-                        Kunjungi Channel YouTube <i class="fas fa-arrow-right text-xs"></i>
-                    </a>
-                </div>
-            </div>
+  <section id="tentang">
+    <div class="wrap about-grid">
+      <div class="about-art">
+        <div class="art-box">
+          <img src="logo ptweb.jpeg" alt="PT Web Digital Marketing Logo" class="partner-logo" onerror="this.style.display='none';">
+          <small>PT WEB DIGITAL MARKETING</small>
+          <strong>Learn AI.<br>Make Impact.</strong>
+          <span data-i18n="aboutArtSub">Pelatihan • Pendampingan • Transformasi Digital</span>
         </div>
-    </section>
-
-    <!-- Video AI Section -->
-    <section id="video" class="py-24 bg-gray-50 dark:bg-[#0b1120] border-y border-gray-200 dark:border-gray-800">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-xs font-bold tracking-widest text-purple-600 uppercase mb-2">CINEMATIC & DYNAMIC</h2>
-                <h3 class="text-3xl md:text-5xl font-bold mb-4" data-i18n="nav_video">Video AI Production</h3>
-                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-base sm:text-lg">Produksi konten video sinematik, animasi promosi, dan klip digital otomatis berbasis generator video AI terkini.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="bg-white dark:bg-dark-surface rounded-3xl p-8 border border-gray-200 dark:border-dark-border shadow-xl">
-                    <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-6">
-                        <i class="fas fa-film"></i>
-                    </div>
-                    <h4 class="text-xl font-bold mb-3">AI Cinematic Short Videos</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-6 leading-relaxed">
-                        Pembuatan video pendek bergenre sinematik untuk keperluan reels, TikTok, dan kampanye digital perusahaan dengan kualitas visual memukau.
-                    </p>
-                    <a href="https://youtu.be/rGcTm8dX958?si=1sh_QLE0LgmydSys" target="_blank" class="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 font-semibold text-sm hover:underline">
-                        Tonton Video AI <i class="fab fa-youtube text-red-500"></i>
-                    </a>
-                </div>
-
-                <div class="bg-white dark:bg-dark-surface rounded-3xl p-8 border border-gray-200 dark:border-dark-border shadow-xl">
-                    <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-6">
-                        <i class="fas fa-video"></i>
-                    </div>
-                    <h4 class="text-xl font-bold mb-3">Automated Explainer Video</h4>
-                    <p class="text-gray-600 dark:text-gray-300 text-sm mb-6 leading-relaxed">
-                        Solusi video penjelasan produk atau tutorial otomatis menggunakan avatar AI dan voice-over natural yang interaktif.
-                    </p>
-                    <a href="https://tiktok.com/@latifsafruddinAI" target="_blank" class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold text-sm hover:underline">
-                        Tonton di TikTok <i class="fab fa-tiktok"></i>
-                    </a>
-                </div>
-            </div>
+      </div>
+      <div class="about-copy">
+        <div class="kicker" data-i18n="aboutKicker">Tentang LatifSafruddinAI</div>
+        <h2 data-i18n="aboutTitle">Belajar teknologi dengan cara yang sederhana.</h2>
+        <p data-i18n="aboutP1">LatifSafruddinAI merupakan kanal pelatihan AI yang dikembangkan bersama PT Web Digital Marketing. Fokus kami adalah membantu peserta mengenal teknologi AI dan menggunakannya untuk membuat solusi yang relevan dalam aktivitas sehari-hari.</p>
+        <p data-i18n="aboutP2">Pelatihan dirancang fleksibel, dengan pendekatan demonstrasi, praktik, dan pendampingan. Peserta tidak hanya mengenal istilah AI, tetapi juga mencoba membuat hasil kerja sendiri.</p>
+        <div class="ticks">
+          <span data-i18n="aboutTick1">Materi bertahap</span>
+          <span data-i18n="aboutTick2">Praktik langsung</span>
+          <span data-i18n="aboutTick3">Contoh dunia nyata</span>
+          <span data-i18n="aboutTick4">Fokus hasil karya</span>
         </div>
-    </section>
-
-    <!-- Tools AI Section -->
-    <section id="tools" class="py-24 bg-white dark:bg-dark-bg">
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="text-xs font-bold tracking-widest text-primary-600 uppercase mb-2" data-i18n="section_tools_sub">REKOMENDASI</h2>
-            <h3 class="text-3xl md:text-4xl font-bold mb-4" data-i18n="section_tools_title">AI Tools yang Saya Gunakan</h3>
-            <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg mb-12" data-i18n="section_tools_desc">Perangkat lunak pilihan untuk produktivitas maksimal sehari-hari.</p>
-            
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 max-w-5xl mx-auto">
-                <div class="p-6 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-2xl shadow-sm flex flex-col items-center card-hover">
-                    <div class="text-3xl text-green-500 mb-3"><i class="fas fa-robot"></i></div>
-                    <h4 class="font-bold text-base">ChatGPT</h4>
-                    <p class="text-xs text-gray-500 mt-1">LLM & Asisten Teks</p>
-                </div>
-                <div class="p-6 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-2xl shadow-sm flex flex-col items-center card-hover">
-                    <div class="text-3xl text-blue-500 mb-3"><i class="fas fa-sparkles"></i></div>
-                    <h4 class="font-bold text-base">Gemini</h4>
-                    <p class="text-xs text-gray-500 mt-1">Google AI Ecosystem</p>
-                </div>
-                <div class="p-6 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-2xl shadow-sm flex flex-col items-center card-hover">
-                    <div class="text-3xl text-purple-500 mb-3"><i class="fas fa-brain"></i></div>
-                    <h4 class="font-bold text-base">Claude</h4>
-                    <p class="text-xs text-gray-500 mt-1">Analisis & Coding</p>
-                </div>
-                <div class="p-6 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-2xl shadow-sm flex flex-col items-center card-hover">
-                    <div class="text-3xl text-cyan-500 mb-3"><i class="fas fa-video"></i></div>
-                    <h4 class="font-bold text-base">Google Flow AI</h4>
-                    <p class="text-xs text-gray-500 mt-1">AI Video Creator</p>
-                </div>
-                <div class="p-6 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-2xl shadow-sm flex flex-col items-center card-hover col-span-2 sm:col-span-1">
-                    <div class="text-3xl text-amber-500 mb-3"><i class="fas fa-wand-magic-sparkles"></i></div>
-                    <h4 class="font-bold text-base">Midjourney</h4>
-                    <p class="text-xs text-gray-500 mt-1">Visual AI Generator</p>
-                </div>
-            </div>
+        <div style="margin-top: 24px;">
+          <a class="btn" href="https://ptwebdigitalmarketing.my.id/" target="_blank" rel="noopener" data-i18n="aboutBtn">Kunjungi PT Web Digital Marketing ↗</a>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Belajar & Pelatihan Section -->
-    <section id="belajar" class="py-24 bg-gray-50 dark:bg-[#0b1120] border-t border-gray-200 dark:border-gray-800">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-xs font-bold tracking-widest text-primary-600 uppercase mb-2" data-i18n="section_learn_sub">PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI</h2>
-                <h3 class="text-3xl md:text-5xl font-bold mb-4" data-i18n="section_learn_title">PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI</h3>
-                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg" data-i18n="section_learn_desc">Program pelatihan profesional pembuatan website berbasis AI bersama PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI.</p>
-            </div>
+  <section class="soft" id="program">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker" data-i18n="progKicker">Pilihan Program</div>
+        <h2 data-i18n="progTitle">Program pelatihan AI</h2>
+        <p data-i18n="progDesc">Pilih topik sesuai kebutuhan. Program dapat disusun untuk kelas umum, sekolah, lembaga, komunitas, maupun pelaku usaha.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">⌘</div>
+          <h3 data-i18n="c1Title">Pelatihan Aplikasi &amp; Website AI</h3>
+          <p data-i18n="c1Desc">Belajar menyusun konsep, struktur, dan praktik membangun aplikasi serta website modern dengan bantuan AI.</p>
+          <span class="tag" data-i18n="c1Tag">Aplikasi &amp; Website</span>
+          <a class="card-link" href="https://pelatihanaplikasiwebsiteai.my.id/" target="_blank" rel="noopener" data-i18n="cardCta">Kunjungi Website ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-icon">▧</div>
+          <h3 data-i18n="c2Title">Pelatihan Digitalisasi untuk Guru</h3>
+          <p data-i18n="c2Desc">Mendukung guru dalam menyiapkan bahan ajar, media pembelajaran interaktif, dan administrasi berbasis digital.</p>
+          <span class="tag" data-i18n="c2Tag">Guru &amp; Pendidik</span>
+          <a class="card-link" href="https://pelatihandigitalisasiuntukguru.web.id/" target="_blank" rel="noopener" data-i18n="cardCta">Kunjungi Website ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-icon">✧</div>
+          <h3 data-i18n="c3Title">Pelatihan Digitalisasi AI Sekolah</h3>
+          <p data-i18n="c3Desc">Program transformasi digital sekolah dengan pemanfaatan AI untuk pembelajaran, manajemen, dan inovasi pendidikan.</p>
+          <span class="tag" data-i18n="c3Tag">Sekolah &amp; Lembaga</span>
+          <a class="card-link" href="https://pelatihandigitalisasiaisekolah.web.id/" target="_blank" rel="noopener" data-i18n="cardCta">Kunjungi Website ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-icon">◈</div>
+          <h3 data-i18n="c4Title">Pelatihan AI &amp; Konten Video Desa</h3>
+          <p data-i18n="c4Desc">Menerapkan AI untuk produksi konten video, promosi potensi desa, layanan informasi, dan pemberdayaan masyarakat.</p>
+          <span class="tag" data-i18n="c4Tag">Desa &amp; Komunitas</span>
+          <a class="card-link" href="https://pelatihanaidankontenvideountukdesa.web.id/" target="_blank" rel="noopener" data-i18n="cardCta">Kunjungi Website ↗</a>
+        </article>
+        <article class="card">
+          <div class="card-icon">▤</div>
+          <h3 data-i18n="c5Title">Modul Pelatihan</h3>
+          <p data-i18n="c5Desc">Kumpulan buku, panduan praktis, dan modul pelatihan AI yang dapat dipelajari kapan saja bersama Cerita Kita Publisher.</p>
+          <span class="tag" data-i18n="c5Tag">Buku &amp; Modul</span>
+          <a class="card-link" href="https://ceritakitapublisher.web.id/" target="_blank" rel="noopener" data-i18n="cardCtaModule">Lihat Modul ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
-            <!-- Go To School Program Banner -->
-            <div class="bg-gradient-to-br from-blue-950 via-[#0d1b3e] to-indigo-950 rounded-3xl p-6 sm:p-10 shadow-2xl border border-cyan-400/30 text-white relative overflow-hidden mb-12">
-                <div class="flex flex-col lg:flex-row items-center gap-10">
-                    <div class="w-full lg:w-3/5 text-center lg:text-left space-y-5">
-                        <span class="inline-block px-4 py-1.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-xs font-bold uppercase tracking-wider">
-                            🎓 PT Web Digital Marketing & LatifSafruddin AI
-                        </span>
-                        
-                        <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                            <a href="https://pelatihandigitalisasiaisekolah.web.id/" target="_blank" class="hover:text-amber-300 transition-colors">
-                                Pelatihan Digitalisasi AI Sekolah — Go To School: <span class="text-amber-400">Edukasi Digital untuk Masa Depan yang Lebih Baik</span>
-                            </a>
-                        </h3>
-                        
-                        <p class="text-blue-100 text-base sm:text-lg leading-relaxed">
-                            Wujudkan sekolah modern, cerdas, dan berbasis teknologi AI! Hadirkan pembelajaran yang lebih kreatif, administrasi efektif, serta tenaga pendidik dan peserta didik yang siap menghadapi era kecerdasan buatan.
-                        </p>
-
-                        <!-- Mengapa Sekolah Harus Belajar AI -->
-                        <div class="bg-slate-900/70 border border-blue-500/25 rounded-2xl p-4 text-left space-y-2">
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
-                                <i class="fas fa-lightbulb mr-1"></i> Mengapa Sekolah Harus Belajar AI?
-                            </p>
-                            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs sm:text-sm text-blue-100">
-                                <li class="flex items-start gap-2">
-                                    <i class="fas fa-check text-amber-400 mt-1"></i>
-                                    <span>AI untuk pembelajaran & administrasi</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i class="fas fa-check text-amber-400 mt-1"></i>
-                                    <span>Meningkatkan kreativitas guru & siswa</span>
-                                </li>
-                                <li class="flex items-start gap-2">
-                                    <i class="fas fa-check text-amber-400 mt-1"></i>
-                                    <span>Digitalisasi sekolah bertahap</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- 4 Program Unggulan Go To School -->
-                        <div>
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-300 mb-3 text-left">
-                                <i class="fas fa-star mr-1"></i> 4 Program Unggulan Go To School
-                            </p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-blue-100 text-left">
-                                <div class="flex items-start gap-3 bg-slate-900/60 p-3.5 rounded-xl border border-blue-500/20">
-                                    <span class="w-6 h-6 rounded-full bg-blue-500/30 border border-blue-400/50 text-blue-200 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
-                                    <div>
-                                        <p class="font-bold text-white">Pelatihan AI & ChatGPT</p>
-                                        <p class="text-blue-200/80 text-xs mt-0.5">Mengenal AI, membuat prompt, dan memanfaatkannya untuk belajar.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3 bg-slate-900/60 p-3.5 rounded-xl border border-emerald-500/20">
-                                    <span class="w-6 h-6 rounded-full bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
-                                    <div>
-                                        <p class="font-bold text-white">Pembuatan Website</p>
-                                        <p class="text-blue-200/80 text-xs mt-0.5">Membangun website sekolah, profil pribadi, dan usaha.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3 bg-slate-900/60 p-3.5 rounded-xl border border-purple-500/20">
-                                    <span class="w-6 h-6 rounded-full bg-purple-500/30 border border-purple-400/50 text-purple-200 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
-                                    <div>
-                                        <p class="font-bold text-white">Digital Marketing</p>
-                                        <p class="text-blue-200/80 text-xs mt-0.5">Strategi konten, media sosial, dan pemasaran digital.</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-start gap-3 bg-slate-900/60 p-3.5 rounded-xl border border-amber-500/20">
-                                    <span class="w-6 h-6 rounded-full bg-amber-500/30 border border-amber-400/50 text-amber-200 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
-                                    <div>
-                                        <p class="font-bold text-white">Wirausaha Digital</p>
-                                        <p class="text-blue-200/80 text-xs mt-0.5">Membangun pola pikir kreatif dan peluang usaha di era digital.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Fasilitas & Layanan + Siapa yang Bisa Mengikuti -->
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
-                            <div class="bg-slate-900/65 border border-cyan-500/25 rounded-2xl p-4 space-y-2">
-                                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                                    <i class="fas fa-award mr-1"></i> Fasilitas & Layanan
-                                </p>
-                                <ul class="space-y-1.5 text-xs text-blue-100">
-                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-cyan-400"></i><span>Kerja Sama Resmi dengan Sekolah & Kampus</span></li>
-                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-cyan-400"></i><span>Materi Edukasi & Praktik Teknologi Digital</span></li>
-                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-cyan-400"></i><span>Pendaftaran Peserta Secara Online</span></li>
-                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-cyan-400"></i><span>Evaluasi Kompetensi (15 Soal Pilihan Ganda)</span></li>
-                                    <li class="flex items-center gap-2"><i class="fas fa-certificate text-amber-400"></i><span class="font-semibold text-amber-200">e-Sertifikat Digital (Nilai 100)</span></li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-slate-900/65 border border-indigo-500/25 rounded-2xl p-4 space-y-2">
-                                <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">
-                                    <i class="fas fa-users mr-1"></i> Siapa yang Bisa Mengikuti?
-                                </p>
-                                <ul class="space-y-1.5 text-xs text-blue-100">
-                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i><span>SMP/MTs, SMA/MA, SMK & Perguruan Tinggi</span></li>
-                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i><span>Guru dan Tenaga Kependidikan</span></li>
-                                    <li class="flex items-center gap-2"><i class="fas fa-check-circle text-emerald-400"></i><span>Yayasan dan Lembaga Pendidikan</span></li>
-                                </ul>
-                                <p class="text-[11px] italic text-blue-200/80 pt-2 border-t border-white/10">
-                                    "Jangan biarkan peserta didik hanya menjadi pengguna teknologi. Mari persiapkan mereka menjadi generasi yang mampu menciptakan teknologi dan menghasilkan karya digital."
-                                </p>
-                            </div>
-                        </div>
-                        
-                        <div class="pt-2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                            <a href="https://pelatihandigitalisasiaisekolah.web.id/" target="_blank" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-slate-950 font-extrabold text-sm transition-all shadow-lg shadow-amber-500/30 flex items-center justify-center gap-2">
-                                <i class="fas fa-globe"></i> Kunjungi Website Go To School <i class="fas fa-arrow-right text-xs"></i>
-                            </a>
-                            <a href="https://wa.me/628551236277?text=Halo%20PT%20Web%20Digital%20Marketing%20%26%20LatifSafruddin%20AI,%20kami%20tertarik%20dengan%20Pelatihan%20Digitalisasi%20AI%20Sekolah%20(Go%20To%20School)" target="_blank" class="px-7 py-3.5 rounded-full bg-emerald-600/90 hover:bg-emerald-500 border border-emerald-300/30 text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/40">
-                                <i class="fab fa-whatsapp text-lg"></i> WhatsApp 0855 1236 277
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <div class="w-full lg:w-2/5 flex justify-center">
-                        <a href="https://pelatihandigitalisasiaisekolah.web.id/" target="_blank" class="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border-2 border-cyan-400/40 group block">
-                            <img src="AI Digitalisasi Sekolah Indonesia.png" alt="Pelatihan Digitalisasi AI Sekolah - Go To School - PT Web Digital Marketing & LatifSafruddin AI" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x450/0f172a/fbbf24?text=DIGITALISASI+AI+SEKOLAH'">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Private Program Banner -->
-            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-6 sm:p-10 shadow-2xl border border-indigo-500/30 text-white relative overflow-hidden mb-12">
-                <div class="flex flex-col lg:flex-row items-center gap-10">
-                    <div class="w-full lg:w-3/5 text-center lg:text-left space-y-5">
-                        <span class="inline-block px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold uppercase tracking-wider">
-                            ⭐ Pelatihan Resmi PT Webdigital
-                        </span>
-                        
-                        <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-                            <a href="https://pelatihanaplikasiwebsiteai.my.id/" target="_blank" class="hover:text-amber-300 transition-colors">
-                                Pelatihan Website AI Profesional: <span class="text-amber-400">Bangun Website Keren dengan Bantuan AI!</span>
-                            </a>
-                        </h3>
-                        
-                        <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
-                            Belajar membuat website lebih mudah, kreatif, dan praktis. Kuasai skill masa depan dengan kurikulum terstruktur dan bimbingan langsung.
-                        </p>
-
-                        <!-- 4 Modul Pembelajaran Website AI -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-gray-200 text-left">
-                            <div class="flex items-start gap-2.5 bg-slate-900/70 p-3 rounded-xl border border-blue-500/25">
-                                <i class="fas fa-microchip text-blue-400 mt-1"></i>
-                                <span><strong>1. Mengenal AI untuk Website</strong></span>
-                            </div>
-                            <div class="flex items-start gap-2.5 bg-slate-900/70 p-3 rounded-xl border border-emerald-500/25">
-                                <i class="fas fa-lightbulb text-emerald-400 mt-1"></i>
-                                <span><strong>2. Menyusun Ide &amp; Struktur Website</strong></span>
-                            </div>
-                            <div class="flex items-start gap-2.5 bg-slate-900/70 p-3 rounded-xl border border-purple-500/25">
-                                <i class="fas fa-palette text-purple-400 mt-1"></i>
-                                <span><strong>3. Mendesain Tampilan Website</strong></span>
-                            </div>
-                            <div class="flex items-start gap-2.5 bg-slate-900/70 p-3 rounded-xl border border-amber-500/25">
-                                <i class="fas fa-rocket text-amber-400 mt-1"></i>
-                                <span><strong>4. Membuat Website Siap Online</strong></span>
-                            </div>
-                        </div>
-
-                        <!-- Target Peserta -->
-                        <div class="flex flex-wrap justify-center lg:justify-start gap-2 text-xs font-semibold text-amber-200">
-                            <span class="px-3 py-1 rounded-full bg-indigo-900/70 border border-indigo-400/30">Pelajar</span>
-                            <span class="px-3 py-1 rounded-full bg-indigo-900/70 border border-indigo-400/30">Mahasiswa</span>
-                            <span class="px-3 py-1 rounded-full bg-indigo-900/70 border border-indigo-400/30">Guru</span>
-                            <span class="px-3 py-1 rounded-full bg-indigo-900/70 border border-indigo-400/30">UMKM</span>
-                            <span class="px-3 py-1 rounded-full bg-indigo-900/70 border border-indigo-400/30">Masyarakat Umum</span>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-amber-500/40 text-left">
-                            <p class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-1"><i class="fab fa-whatsapp"></i> HUBUNGI WHATSAPP RESMI:</p>
-                            <a href="https://wa.me/628551236277?text=Halo%20Mas%20Latif,%20saya%20ingin%20info%20Pelatihan%20Website%20AI%20Profesional" target="_blank" class="text-white text-sm sm:text-base font-semibold underline hover:text-amber-300 transition-colors">
-                                0855 1236 277 (Klik Chat WhatsApp)
-                            </a>
-                        </div>
-                        
-                        <div class="pt-2 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                            <a href="https://pelatihanaplikasiwebsiteai.my.id/" target="_blank" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white font-bold text-sm transition-all shadow-lg shadow-amber-500/30 flex items-center justify-center gap-2">
-                                MULAI BELAJAR SEKARANG <i class="fas fa-arrow-right text-xs"></i>
-                            </a>
-                            <a href="https://wa.me/628551236277?text=Halo%20Mas%20Latif,%20saya%20tertarik%20dengan%20Pelatihan%20Website%20AI" target="_blank" class="px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-amber-500/50 text-amber-400 font-semibold text-sm transition-all flex items-center justify-center gap-2">
-                                <i class="fab fa-whatsapp text-lg"></i> WA 0855 1236 277
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <div class="w-full lg:w-2/5 flex justify-center">
-                        <a href="https://pelatihanaplikasiwebsiteai.my.id/" target="_blank" class="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border border-amber-400/40 group block">
-                            <img src="Pelatihan Website AI Kreatif.png" alt="Pelatihan Aplikasi Website AI - Bangun Website Keren dengan Bantuan AI" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x500/1e293b/f59e0b?text=Pelatihan+Aplikasi+Website+AI'">
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pelatihan Digitalisasi untuk Guru Banner -->
-            <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-900 rounded-3xl p-6 sm:p-10 shadow-2xl border border-blue-500/30 text-white relative overflow-hidden mb-12">
-                <div class="flex flex-col lg:flex-row items-center gap-8">
-                    <div class="w-full lg:w-2/5 flex justify-center">
-                        <a href="https://pelatihandigitalisasiuntukguru.web.id/" target="_blank" class="relative w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border-2 border-yellow-400/50 group block">
-                            <img src="Pelatihan Digitalisasi untuk Guru.png" alt="Pelatihan Digitalisasi untuk Guru - Tingkatkan Kompetensi, Hadirkan Pembelajaran Lebih Interaktif" class="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x550/1d4ed8/facc15?text=Pelatihan+Digitalisasi+untuk+Guru'">
-                        </a>
-                    </div>
-                    
-                    <div class="w-full lg:w-3/5 text-center lg:text-left space-y-4">
-                        <span class="inline-block px-4 py-1.5 rounded-full bg-yellow-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider shadow-md">
-                            🎓 Tingkatkan Kompetensi, Hadirkan Pembelajaran Lebih Interaktif
-                        </span>
-                        
-                        <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-                            <a href="https://pelatihandigitalisasiuntukguru.web.id/" target="_blank" class="hover:text-yellow-300 transition-colors">
-                                Pelatihan Digitalisasi untuk Guru
-                            </a>
-                        </h3>
-                        
-                        <p class="text-yellow-300 font-bold text-base sm:text-lg italic">
-                            "Guru Adaptif, Pembelajaran Kreatif, Generasi Hebat"
-                        </p>
-
-                        <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
-                            Program pengembangan kompetensi digital bagi pendidik untuk menghadirkan pengalaman belajar mengajar modern, kreatif, dan berbasis kecerdasan buatan.
-                        </p>
-
-                        <!-- 3 Pilar Utama Pelatihan Digitalisasi untuk Guru -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left pt-1">
-                            <div class="bg-slate-900/65 border border-cyan-400/30 rounded-2xl p-3.5 flex items-start gap-2.5">
-                                <i class="fas fa-laptop text-cyan-400 mt-1 text-base"></i>
-                                <span class="text-xs sm:text-sm font-semibold text-white">Pemanfaatan Teknologi Digital</span>
-                            </div>
-                            <div class="bg-slate-900/65 border border-emerald-400/30 rounded-2xl p-3.5 flex items-start gap-2.5">
-                                <i class="fas fa-chalkboard-teacher text-emerald-400 mt-1 text-base"></i>
-                                <span class="text-xs sm:text-sm font-semibold text-white">Media Pembelajaran Interaktif</span>
-                            </div>
-                            <div class="bg-slate-900/65 border border-purple-400/30 rounded-2xl p-3.5 flex items-start gap-2.5">
-                                <i class="fas fa-microchip text-purple-400 mt-1 text-base"></i>
-                                <span class="text-xs sm:text-sm font-semibold text-white">Inovasi Pembelajaran Berbasis AI</span>
-                            </div>
-                        </div>
-                        
-                        <div class="pt-3 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                            <a href="https://pelatihandigitalisasiuntukguru.web.id/" target="_blank" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-extrabold text-sm transition-all shadow-lg shadow-yellow-500/30 flex items-center justify-center gap-2">
-                                <i class="fas fa-globe"></i> Akses pelatihandigitalisasiuntukguru.web.id
-                            </a>
-                            <a href="https://wa.me/628551236277?text=Halo%20Mas%20Latif,%20saya%20tertarik%20dengan%20Pelatihan%20Digitalisasi%20untuk%20Guru" target="_blank" class="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition-all border border-white/25 flex items-center justify-center gap-2">
-                                <i class="fab fa-whatsapp text-green-400 text-lg"></i> WA 0855 1236 277
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <section id="pemateri">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker" data-i18n="trainerKicker">Pemateri Pelatihan</div>
+        <h2 data-i18n="trainerSectionTitle">Belajar langsung bersama praktisi.</h2>
+        <p data-i18n="trainerSectionDesc">Dipandu oleh praktisi teknologi, AI, dan digital marketing yang berpengalaman membangun proyek nyata.</p>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-photo-wrap">
+          <img src="ChatGPT Image 11 Sep 2026, 12.58.48.png" alt="Latif Safruddin" class="trainer-photo" onerror="this.style.display='none';">
+          <span class="trainer-badge" data-i18n="trainerBadge">#BersamaDigitalBerkembang</span>
         </div>
-    </section>
-
-    <!-- Jasa AI Section -->
-    <section id="jasa" class="py-24 bg-white dark:bg-dark-bg">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-xs font-bold tracking-widest text-primary-600 uppercase mb-2" data-i18n="section_services_sub">SOLUSI PROFESIONAL</h2>
-                <h3 class="text-3xl md:text-5xl font-bold mb-4" data-i18n="section_services_title">Layanan Jasa AI</h3>
-                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg" data-i18n="section_services_desc">Dapatkan solusi digital dan website cerdas bertenaga AI untuk mengembangkan bisnis Anda.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-gray-50 dark:bg-dark-surface rounded-3xl p-8 border border-gray-200 dark:border-dark-border shadow-lg flex flex-col justify-between card-hover">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400 flex items-center justify-center text-2xl mb-6">
-                            <i class="fas fa-laptop-code"></i>
-                        </div>
-                        <h4 class="text-xl font-bold mb-3">Pembuatan Website AI</h4>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 leading-relaxed">
-                            Pembuatan website profesional modern, responsif, SEO-friendly, dan terintegrasi dengan kecerdasan buatan untuk otomatisasi bisnis.
-                        </p>
-                    </div>
-                    <a href="https://wa.me/628551236277?text=Halo%20Mas%20Latif,%20saya%20tertarik%20dengan%20Jasa%20Pembuatan%20Website%20AI" target="_blank" class="w-full py-3 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-semibold text-center text-sm transition-colors shadow-md shadow-primary-500/20">
-                        Pesan Sekarang
-                    </a>
-                </div>
-
-                <div class="bg-gray-50 dark:bg-dark-surface rounded-3xl p-8 border border-gray-200 dark:border-dark-border shadow-lg flex flex-col justify-between card-hover">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center text-2xl mb-6">
-                            <i class="fas fa-comments"></i>
-                        </div>
-                        <h4 class="text-xl font-bold mb-3">Integrasi Chatbot AI</h4>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 leading-relaxed">
-                            Solusi customer service 24/7 otomatis menggunakan LLM terlatih khusus untuk menangani pelanggan dengan ramah dan akurat.
-                        </p>
-                    </div>
-                    <a href="https://wa.me/628551236277?text=Halo%20Mas%20Latif,%20saya%20tertarik%20dengan%20Integrasi%20Chatbot%20AI" target="_blank" class="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-center text-sm transition-colors shadow-md shadow-purple-500/20">
-                        Pesan Sekarang
-                    </a>
-                </div>
-
-                <div class="bg-gray-50 dark:bg-dark-surface rounded-3xl p-8 border border-gray-200 dark:border-dark-border shadow-lg flex flex-col justify-between card-hover">
-                    <div>
-                        <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl mb-6">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <h4 class="text-xl font-bold mb-3">Privat & Konsultasi AI</h4>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 leading-relaxed">
-                            Bimbingan privat step-by-step menguasai tools AI, prompt engineering, hingga pembuatan aplikasi digital tanpa coding rumit.
-                        </p>
-                    </div>
-                    <a href="https://wa.me/628551236277?text=Halo%20Mas%20Latif,%20saya%20tertarik%20dengan%20Privat%20dan%20Konsultasi%20AI" target="_blank" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-center text-sm transition-colors shadow-md shadow-amber-500/20">
-                        Pesan Sekarang
-                    </a>
-                </div>
-            </div>
+        <div class="trainer-info">
+          <div class="kicker" data-i18n="trainerEyebrow">Founder &amp; Lead Trainer</div>
+          <h2>Latif Safruddin</h2>
+          <div class="trainer-role">AI • Digital • Creative • Business</div>
+          <p data-i18n="trainerBio">Membantu individu, UMKM, sekolah, komunitas, dan institusi mengubah ide menjadi solusi digital yang nyata melalui teknologi AI, kreativitas, dan strategi yang tepat.</p>
+          <blockquote class="trainer-quote" data-i18n="trainerQuote">"Teknologi bukan hanya alat, tapi jembatan untuk menciptakan peluang yang lebih besar."</blockquote>
+          <div class="trainer-skills">
+            <span class="skill-pill">AI Consultant</span>
+            <span class="skill-pill">Web Developer</span>
+            <span class="skill-pill">Digital Creator</span>
+            <span class="skill-pill">Digital Marketer</span>
+          </div>
+          <div class="trainer-stats">
+            <div class="t-stat"><strong>15+</strong><span data-i18n="stat1">Aplikasi</span></div>
+            <div class="t-stat"><strong>30+</strong><span data-i18n="stat2">Website</span></div>
+            <div class="t-stat"><strong>50+</strong><span data-i18n="stat3">Proyek Digital</span></div>
+            <div class="t-stat"><strong>20+</strong><span data-i18n="stat4">Buku &amp; Ebook</span></div>
+          </div>
+          <div style="margin-top: 24px;">
+            <a class="btn" href="https://latifsafruddin.my.id/" target="_blank" rel="noopener" data-i18n="trainerBtn">Lihat Profil &amp; Ekosistem ↗</a>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-24 bg-gray-50 dark:bg-[#0b1120] border-t border-gray-200 dark:border-gray-800">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-xs font-bold tracking-widest text-primary-600 uppercase mb-2">GALERI PROJECT</h2>
-                <h3 class="text-3xl md:text-5xl font-bold mb-4">Portfolio Pilihan</h3>
-                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">Beberapa hasil karya aplikasi, website, dan platform digital yang telah dikembangkan.</p>
-            </div>
+  <section class="soft" id="metode">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker" data-i18n="methodKicker">Metode Pembelajaran</div>
+        <h2 data-i18n="methodTitle">Dari mengenal hingga bisa menerapkan.</h2>
+        <p data-i18n="methodDesc">Alur belajar dibuat sederhana agar peserta dapat mengikuti proses tanpa merasa terbebani.</p>
+      </div>
+      <div class="path">
+        <div class="step"><h3 data-i18n="s1Title">Kenali</h3><p data-i18n="s1Desc">Memahami konsep AI, manfaat, batasan, dan contoh penggunaannya.</p></div>
+        <div class="step"><h3 data-i18n="s2Title">Praktikkan</h3><p data-i18n="s2Desc">Mencoba tools AI dan belajar membuat instruksi atau prompt yang tepat.</p></div>
+        <div class="step"><h3 data-i18n="s3Title">Buat Karya</h3><p data-i18n="s3Desc">Menghasilkan konten, dokumen, desain, website, atau proyek sesuai tema.</p></div>
+        <div class="step"><h3 data-i18n="s4Title">Terapkan</h3><p data-i18n="s4Desc">Mengevaluasi hasil dan menyusun langkah penerapan dalam aktivitas nyata.</p></div>
+      </div>
+    </div>
+  </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="rounded-3xl overflow-hidden border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-surface shadow-lg group">
-                    <div class="h-48 overflow-hidden bg-primary-100 dark:bg-primary-900/30 relative">
-                        <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Aplikasi+Prompt+AI" alt="Project 1" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    </div>
-                    <div class="p-6">
-                        <span class="text-xs font-bold text-primary-600 dark:text-primary-400 uppercase tracking-wider mb-2 block">Web Platform</span>
-                        <h4 class="text-xl font-bold mb-2">Aplikasi Prompt AI</h4>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Pusat kumpulan template prompt interaktif untuk berbagai keperluan pembuatan konten dan coding.</p>
-                        <a href="https://latifsafruddin.github.io/aplikasipromp-web/" target="_blank" class="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 font-semibold text-sm hover:underline">
-                            Kunjungi Website <i class="fas fa-arrow-right text-xs"></i>
-                        </a>
-                    </div>
-                </div>
+  <section id="testimoni" class="soft">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker" data-i18n="testiKicker">Testimoni Peserta</div>
+        <h2 data-i18n="testiTitle">Cerita & pengalaman mereka.</h2>
+        <p data-i18n="testiDesc">Berbagai latar belakang telah merasakan manfaat belajar AI secara praktis untuk mendukung pekerjaan, usaha, dan kreativitas sehari-hari.</p>
+      </div>
+      <div class="testi-grid">
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-i18n="t1Text">"Materi AI yang diajarkan sangat praktis. Sekarang membuat promosi dan informasi produk toko jadi jauh lebih cepat dan rapi."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">R</div>
+            <div><strong>Roni</strong><span>Sinarmart</span></div>
+          </div>
+        </article>
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-i18n="t2Text">"Sangat membantu untuk ide desain dan konten pemasaran batik. AI membuat proses promosi usaha jadi lebih kreatif dan modern."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">A</div>
+            <div><strong>Arjun</strong><span>Batik Arjun</span></div>
+          </div>
+        </article>
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-i18n="t3Text">"Penjelasannya runtut dan mudah diikuti, bahkan bagi generasi senior. AI benar-benar membuka wawasan baru di dunia pendidikan."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">M</div>
+            <div><strong>Pak Mur</strong><span data-i18n="t3Role">Mantan Kepala Sekolah</span></div>
+          </div>
+        </article>
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-i18n="t4Text">"Pelatihan ini sangat membantu pendidik dalam menyiapkan bahan ajar, soal, dan media belajar yang lebih menarik untuk siswa."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">Z</div>
+            <div><strong>Zakiyah</strong><span data-i18n="t4Role">Pendidik</span></div>
+          </div>
+        </article>
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-i18n="t5Text">"Awalnya saya kira AI itu rumit, ternyata mudah dipelajari. Sangat membantu untuk membuat kata-kata promosi dagangan setiap hari."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">N</div>
+            <div><strong>Nur</strong><span data-i18n="t5Role">Pedagang</span></div>
+          </div>
+        </article>
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-i18n="t6Text">"Ide konten, skrip video, sampai caption sekarang bisa disiapkan dengan cepat. Waktu produksi konten TikTok jadi jauh lebih efisien."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">E</div>
+            <div><strong>Erna</strong><span>TikToker</span></div>
+          </div>
+        </article>
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-i18n="t7Text">"Sangat membantu menyusun konsep acara dan skrip MC agar lebih segar dan sesuai kebutuhan klien. Pelatihan yang benar-benar aplikatif."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">R</div>
+            <div><strong>Rozak</strong><span>MC</span></div>
+          </div>
+        </article>
+        <article class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text" data-i18n="t8Text">"Belajar AI sangat menyenangkan dan membantu membuat cerita edukatif serta aktivitas kreatif yang disukai anak-anak."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">Z</div>
+            <div><strong>Zubaidah</strong><span data-i18n="t8Role">Pendidik Anak</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-                <div class="rounded-3xl overflow-hidden border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-surface shadow-lg group">
-                    <div class="h-48 overflow-hidden bg-purple-100 dark:bg-purple-900/30 relative">
-                        <img src="https://placehold.co/600x400/8b5cf6/ffffff?text=Privat+Website+AI" alt="Project 2" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    </div>
-                    <div class="p-6">
-                        <span class="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider mb-2 block">Edukasi Program</span>
-                        <h4 class="text-xl font-bold mb-2">Privat Website & AI</h4>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Portal pendaftaran dan materi eksklusif program private service pembuatan website berbasis AI.</p>
-                        <a href="https://latifsafruddin.github.io/privatwebsite-AI/" target="_blank" class="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 font-semibold text-sm hover:underline">
-                            Kunjungi Website <i class="fas fa-arrow-right text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="rounded-3xl overflow-hidden border border-gray-200 dark:border-dark-border bg-white dark:bg-dark-surface shadow-lg group">
-                    <div class="h-48 overflow-hidden bg-emerald-100 dark:bg-emerald-900/30 relative">
-                        <img src="https://placehold.co/600x400/10b981/ffffff?text=Lynk.id+Ecosystem" alt="Project 3" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    </div>
-                    <div class="p-6">
-                        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-2 block">Digital Ecosystem</span>
-                        <h4 class="text-xl font-bold mb-2">Lynk.id Linktree Hub</h4>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">Koleksi tautan resmi dan ekosistem digital Latif Safruddin untuk semua layanan dan produk.</p>
-                        <a href="https://lynk.id/latifsafruddin" target="_blank" class="inline-flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-semibold text-sm hover:underline">
-                            Kunjungi Lynk.id <i class="fas fa-arrow-right text-xs"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Produk Section -->
-    <section id="produk" class="py-24 bg-white dark:bg-dark-bg">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16">
-                <h2 class="text-xs font-bold tracking-widest text-primary-600 uppercase mb-2">DIGITAL STORE</h2>
-                <h3 class="text-3xl md:text-5xl font-bold mb-4">Produk & E-Book AI</h3>
-                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">Dapatkan e-book panduan praktis dan template siap pakai untuk akselerasi produktivitas Anda.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <div class="bg-gray-50 dark:bg-dark-surface p-8 rounded-3xl border border-gray-200 dark:border-dark-border shadow-lg flex flex-col justify-between card-hover">
-                    <div>
-                        <div class="text-3xl mb-4">📚</div>
-                        <h4 class="text-xl font-bold mb-2">E-Book Panduan Prompt AI Pemula</h4>
-                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-6">Panduan lengkap langkah demi langkah menyusun prompt efektif untuk ChatGPT dan Gemini tanpa ribet.</p>
-                    </div>
-                    <a href="https://ceritakitapublisher.web.id/" target="_blank" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl text-center text-sm shadow-md transition-colors flex items-center justify-center gap-2">
-                        <i class="fas fa-external-link-alt text-xs"></i> Buka E-Book (ceritakitapublisher)
-                    </a>
-                </div>
-
-                <div class="bg-gray-50 dark:bg-dark-surface p-8 rounded-3xl border border-gray-200 dark:border-dark-border shadow-lg flex flex-col justify-between card-hover">
-                    <div>
-                        <div class="text-3xl mb-4">⚡</div>
-                        <h4 class="text-xl font-bold mb-2">Template Website AI Kit</h4>
-                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-6">Koleksi source code template website modern siap pakai dengan integrasi AI & Tailwind CSS.</p>
-                    </div>
-                    <a href="https://lynk.id/latifsafruddin" target="_blank" class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl text-center text-sm shadow-md transition-colors flex items-center justify-center gap-2">
-                        <i class="fas fa-link"></i> Beli di Lynk.id
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Kontak Section -->
-    <section id="kontak" class="py-24 bg-gray-50 dark:bg-[#0b1120] border-t border-gray-200 dark:border-dark-border">
-        <div class="container mx-auto px-4 max-w-4xl text-center">
-            <h2 class="text-xs font-bold tracking-widest text-primary-600 uppercase mb-2">MARI TERHUBUNG</h2>
-            <h3 class="text-3xl md:text-5xl font-bold mb-4">Hubungi Latif Safruddin</h3>
-            <p class="text-gray-600 dark:text-gray-400 text-lg mb-12">Punya pertanyaan, ide kolaborasi, atau butuh konsultasi project? Jangan ragu untuk menghubungi.</p>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                <a href="https://wa.me/628551236277" target="_blank" class="flex flex-col items-center p-6 bg-white dark:bg-dark-surface rounded-2xl border border-gray-200 dark:border-dark-border hover:border-primary-500 transition-colors group shadow-md">
-                    <div class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
-                        <i class="fab fa-whatsapp"></i>
-                    </div>
-                    <span class="font-bold text-lg mb-1">WhatsApp</span>
-                    <span class="text-sm text-gray-500 dark:text-gray-400">+62 855-1236-277</span>
-                </a>
-
-                <a href="mailto:latifsafruddinai@gmail.com" class="flex flex-col items-center p-6 bg-white dark:bg-dark-surface rounded-2xl border border-gray-200 dark:border-dark-border hover:border-primary-500 transition-colors group shadow-md">
-                    <div class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <span class="font-bold text-lg mb-1">Email</span>
-                    <span class="text-sm text-gray-500 dark:text-gray-400">latifsafruddinai@gmail.com</span>
-                </a>
-
-                <a href="https://lynk.id/latifsafruddin" target="_blank" class="flex flex-col items-center p-6 bg-white dark:bg-dark-surface rounded-2xl border border-gray-200 dark:border-dark-border hover:border-primary-500 transition-colors group shadow-md">
-                    <div class="w-12 h-12 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
-                        <i class="fas fa-link"></i>
-                    </div>
-                    <span class="font-bold text-lg mb-1">Lynk.id Hub</span>
-                    <span class="text-sm text-gray-500 dark:text-gray-400">lynk.id/latifsafruddin</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Mitra Bisnis & Dakwah Section -->
-    <section class="py-16 bg-white dark:bg-dark-bg border-t border-gray-200 dark:border-dark-border">
-        <div class="container mx-auto px-4 max-w-6xl space-y-12">
-            <!-- Mitra Bisnis -->
-            <div>
-                <div class="text-center mb-8">
-                    <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider">COLLABORATION</span>
-                    <h3 class="text-2xl font-bold mt-2">Mitra Bisnis</h3>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-                    <a href="https://ptwebdigitalmarketing.my.id/" target="_blank" class="p-4 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl text-center text-xs font-semibold hover:border-primary-500 transition-all flex items-center justify-center h-20 shadow-sm">
-                        PT Web Digital Marketing
-                    </a>
-                    <a href="http://ceritakitapublisher.my.id/" target="_blank" class="p-4 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl text-center text-xs font-semibold hover:border-primary-500 transition-all flex items-center justify-center h-20 shadow-sm">
-                        Cerita Kita Publisher
-                    </a>
-                    <a href="http://jasakelolamedsos.web.id/" target="_blank" class="p-4 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl text-center text-xs font-semibold hover:border-primary-500 transition-all flex items-center justify-center h-20 shadow-sm">
-                        Jasa Kelola Medsos
-                    </a>
-                    <a href="https://mediadesaonlininfo.web.id/" target="_blank" class="p-4 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl text-center text-xs font-semibold hover:border-primary-500 transition-all flex items-center justify-center h-20 shadow-sm">
-                        Media Desa Online
-                    </a>
-                    <a href="https://dapurbarokah.online/" target="_blank" class="p-4 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl text-center text-xs font-semibold hover:border-primary-500 transition-all flex items-center justify-center h-20 shadow-sm">
-                        Dapur Barokah
-                    </a>
-                    <a href="https://almahyrabyadinata.web.id/" target="_blank" class="p-4 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl text-center text-xs font-semibold hover:border-primary-500 transition-all flex items-center justify-center h-20 shadow-sm">
-                        Al Mahyra Byadinata
-                    </a>
-                </div>
-            </div>
-
-            <!-- Mitra Kegiatan Dakwah -->
-            <div>
-                <div class="text-center mb-8">
-                    <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase tracking-wider">DAKWAH & SPIRITUAL</span>
-                    <h3 class="text-2xl font-bold mt-2">Mitra Kegiatan Dakwah</h3>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <a href="https://notoatiresikiati-ops.github.io/NOTOATIKU/" target="_blank" class="p-4 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl text-center text-xs font-semibold hover:border-emerald-500 transition-all flex items-center justify-center h-20 shadow-sm">
-                        Noto Ati (Noto Atiku)
-                    </a>
-                    <a href="http://resikresikmasjid.my.id/" target="_blank" class="p-4 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl text-center text-xs font-semibold hover:border-emerald-500 transition-all flex items-center justify-center h-20 shadow-sm">
-                        Resik-Resik Masjid
-                    </a>
-                    <a href="https://latifsafruddinai-netizen.github.io/AI-DAKWAH/" target="_blank" class="p-4 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl text-center text-xs font-semibold hover:border-emerald-500 transition-all flex items-center justify-center h-20 shadow-sm">
-                        AI Dakwah
-                    </a>
-                    <a href="https://notoatiresikiati-ops.github.io/JADWALSHOLAT/" target="_blank" class="p-4 bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl text-center text-xs font-semibold hover:border-emerald-500 transition-all flex items-center justify-center h-20 shadow-sm">
-                        Jadwal Sholat & Doa
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="cta" id="kontak">
+    <div class="wrap cta-inner">
+      <div>
+        <div class="eyebrow" data-i18n="ctaEyebrow">Saatnya mulai belajar</div>
+        <h2 data-i18n="ctaTitle">Siap mengembangkan kemampuan AI?</h2>
+        <p data-i18n="ctaDesc">Ceritakan kebutuhan pelatihan Anda. Tim PT Web Digital Marketing siap membantu mendiskusikan topik, format kelas, dan rencana praktik yang sesuai.</p>
+      </div>
+      <a class="btn" href="https://wa.me/628551236277?text=Halo%20PT%20Web%20Digital%20Marketing%2C%20saya%20ingin%20konsultasi%20program%20pelatihan%20AI%20LatifSafruddinAI." data-i18n="ctaBtn">Hubungi via WhatsApp ↗</a>
+    </div>
+  </section>
 </main>
 
-<!-- Footer -->
-<footer class="bg-slate-950 text-white py-12 border-t border-slate-900">
-    <div class="container mx-auto px-4 text-center">
-        <div class="flex justify-center items-center gap-2 mb-6">
-            <span class="text-xl font-extrabold tracking-wider gradient-text">LATIFSAFRUDDIN AI</span>
-        </div>
-        <p class="text-gray-400 text-sm max-w-md mx-auto mb-6">
-            Membangun karya, solusi, dan peluang masa depan melalui pemanfaatan Kecerdasan Buatan yang inovatif dan berdampak.
-        </p>
-        <div class="flex justify-center space-x-6 mb-8 text-xl">
-            <a href="https://youtube.com/@latifsafruddinAI" target="_blank" class="text-gray-400 hover:text-red-500 transition-colors"><i class="fab fa-youtube"></i></a>
-            <a href="https://tiktok.com/@latifsafruddinAI" target="_blank" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-tiktok"></i></a>
-            <a href="https://instagram.com/@latifsafruddinAI" target="_blank" class="text-gray-400 hover:text-pink-500 transition-colors"><i class="fab fa-instagram"></i></a>
-            <a href="mailto:latifsafruddinai@gmail.com" class="text-gray-400 hover:text-red-400 transition-colors"><i class="fas fa-envelope"></i></a>
-            <a href="https://wa.me/628551236277" target="_blank" class="text-gray-400 hover:text-green-500 transition-colors"><i class="fab fa-whatsapp"></i></a>
-        </div>
-        <div class="border-t border-slate-900 pt-6 text-xs text-gray-500">
-            &copy; 2026 LATIFSAFRUDDIN AI. All rights reserved. Powered by latifsafruddin.online. Email: latifsafruddinai@gmail.com
-        </div>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">LatifSafruddinAI</div>
+        <p data-i18n="footDesc">Pelatihan AI praktis untuk membantu individu, sekolah, lembaga, UMKM, dan komunitas bertumbuh di era digital.</p>
+        <p><strong data-i18n="footOrg">Diselenggarakan bersama PT Web Digital Marketing.</strong></p>
+      </div>
+      <div>
+        <h4 data-i18n="footContactTitle">Kontak</h4>
+        <a href="https://wa.me/628551236277">WhatsApp: 0855-1236-277</a>
+        <a href="mailto:latifsafruddinai@gmail.com">latifsafruddinai@gmail.com</a>
+        <a href="https://youtu.be/5WmlI00bGdo?si=dkQDoNGs9DItayda" target="_blank" rel="noopener">YouTube: LatifSafruddinAI ↗</a>
+        <a href="https://web.facebook.com/ptwebdigitalmarketing?_rdc=1&_rdr#" target="_blank" rel="noopener">Facebook: PT Web Digital Marketing ↗</a>
+        <a href="https://www.instagram.com/latifsafruddin/" target="_blank" rel="noopener">Instagram: @latifsafruddin ↗</a>
+      </div>
+      <div>
+        <h4 data-i18n="footAddrTitle">Alamat</h4>
+        <p>Jalan Kaliurang KM 10, RT 03 RW 12, Dusun Gentan, Sinduharjo, Ngaglik, Sleman, DI Yogyakarta.</p>
+        <a href="https://ptwebdigitalmarketing.my.id/" data-i18n="footWebLink">Website PT Web Digital Marketing ↗</a>
+      </div>
     </div>
+    <div class="copyright">
+      <span>© <span id="year"></span> LatifSafruddinAI. <span data-i18n="footRights">Hak cipta dilindungi.</span></span>
+      <span data-i18n="footTagline">Belajar AI • Berkarya • Bertumbuh</span>
+    </div>
+  </div>
 </footer>
 
 <script>
-    const translations = {
-        id: {
-            nav_home: "BERANDA",
-            nav_works: "KARYA AI",
-            nav_video: "VIDEO AI",
-            nav_tools: "TOOLS AI",
-            nav_learn: "BELAJAR",
-            nav_services: "JASA AI",
-            nav_portfolio: "PORTFOLIO",
-            nav_products: "PRODUK",
-            nav_contact: "KONTAK",
-            hero_badge: "AI • KREATIVITAS • DIGITAL • SOLUSI",
-            btn_consult_text: "Konsultasi AI",
-            section_works_sub: "SHOWCASE",
-            section_works_title: "Karya AI",
-            section_works_desc: "Eksplorasi berbagai project seni visual dan kreasi digital menggunakan kecerdasan buatan.",
-            section_tools_sub: "REKOMENDASI",
-            section_tools_title: "AI Tools yang Saya Gunakan",
-            section_tools_desc: "Perangkat lunak pilihan untuk produktivitas maksimal sehari-hari.",
-            section_learn_sub: "PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI",
-            section_learn_title: "PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI",
-            section_learn_desc: "Program pelatihan profesional pembuatan website berbasis AI bersama PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI.",
-            section_services_sub: "SOLUSI PROFESIONAL",
-            section_services_title: "Layanan Jasa AI",
-            section_services_desc: "Dapatkan solusi digital dan website cerdas bertenaga AI untuk mengembangkan bisnis Anda."
-        },
-        en: {
-            nav_home: "HOME",
-            nav_works: "AI WORKS",
-            nav_video: "AI VIDEO",
-            nav_tools: "AI TOOLS",
-            nav_learn: "LEARN",
-            nav_services: "AI SERVICES",
-            nav_portfolio: "PORTFOLIO",
-            nav_products: "PRODUCTS",
-            nav_contact: "CONTACT",
-            hero_badge: "AI • CREATIVITY • DIGITAL • SOLUTION",
-            btn_consult_text: "AI Consultation",
-            section_works_sub: "SHOWCASE",
-            section_works_title: "AI Works",
-            section_works_desc: "Explore various visual art projects and digital creations using artificial intelligence.",
-            section_tools_sub: "RECOMMENDATION",
-            section_tools_title: "AI Tools I Use",
-            section_tools_desc: "Selected software for maximum daily productivity.",
-            section_learn_sub: "PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI",
-            section_learn_title: "PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI",
-            section_learn_desc: "Program pelatihan profesional pembuatan website berbasis AI bersama PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI.",
-            section_services_sub: "PROFESSIONAL SOLUTION",
-            section_services_title: "AI Services",
-            section_services_desc: "Get digital solutions and smart AI-powered websites to grow your business."
-        },
-        ar: {
-            nav_home: "الرئيسية",
-            nav_works: "أعمال الذكاء الاصطناعي",
-            nav_video: "فيديو الذكاء الاصطناعي",
-            nav_tools: "أدوات الذكاء الاصطناعي",
-            nav_learn: "تعلم",
-            nav_services: "خدمات الذكاء الاصطناعي",
-            nav_portfolio: "الأعمال",
-            nav_products: "المنتجات",
-            nav_contact: "اتصل بنا",
-            hero_badge: "ذكاء اصطناعي • إبداع • رقمي • حلول",
-            btn_consult_text: "استشارة الذكاء الاصطناعي",
-            section_works_sub: "العرض",
-            section_works_title: "أعمال الذكاء الاصطناعي",
-            section_works_desc: "استكشف مختلف مشاريع الفن البصري والإبداعات الرقمية باستخدام الذكاء الاصطناعي.",
-            section_tools_sub: "التوصيات",
-            section_tools_title: "أدوات الذكاء الاصطناعي التي أستخدمها",
-            section_tools_desc: "برمجيات مختارة لأقصى إنتاجية يومية.",
-            section_learn_sub: "PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI",
-            section_learn_title: "PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI",
-            section_learn_desc: "Program pelatihan profesional pembuatan website berbasis AI bersama PELATIHAN PTWEBDIGITAL MARKETING & LATIFSAFRUDDINAI.",
-            section_services_sub: "حلول احترافية",
-            section_services_title: "خدمات الذكاء الاصطناعي",
-            section_services_desc: "احصل على حلول رقمية ومواقع ذكية مدعومة بالذكاء الاصطناعي لتنمية عملك."
-        }
-    };
-
-    let currentLanguage = localStorage.getItem('language') || 'id';
-
-    function setLanguage(lang) {
-        currentLanguage = lang;
-        localStorage.setItem('language', lang);
-        document.getElementById('current-lang').innerText = lang.toUpperCase();
-        
-        if(lang === 'ar') {
-            document.documentElement.setAttribute('dir', 'rtl');
-        } else {
-            document.documentElement.setAttribute('dir', 'ltr');
-        }
-
-        const elements = document.querySelectorAll('[data-i18n]');
-        elements.forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (translations[lang] && translations[lang][key]) {
-                el.innerText = translations[lang][key];
-            }
-        });
+  // === KAMUS BAHASA INDONESIA & INGGRIS ===
+  const translations = {
+    id: {
+      pageTitle: "LatifSafruddinAI | Pelatihan AI Praktis",
+      navAbout: "Tentang",
+      navProgram: "Program",
+      navTrainer: "Pemateri",
+      navMethod: "Metode Belajar",
+      navTesti: "Testimoni",
+      navContact: "Kontak",
+      navCta: "Konsultasi Pelatihan ↗",
+      heroEyebrow: "Belajar AI • Berkarya • Bertumbuh",
+      heroTitle: "Ubah Ide Menjadi <em>Karya Nyata</em> dengan AI.",
+      heroDesc: "Pelatihan kecerdasan buatan yang praktis, mudah dipahami, dan bisa langsung diterapkan untuk pekerjaan, pendidikan, usaha, serta pengembangan diri.",
+      heroBtnPrimary: "Mulai Konsultasi",
+      heroBtnSecondary: "Jelajahi Program",
+      heroCardTitle: "Teknologi yang terasa dekat.",
+      heroCardDesc: "Kami mendampingi peserta memahami dan menggunakan AI secara bertahap—mulai dari dasar hingga menghasilkan karya yang bermanfaat.",
+      heroCardItem1: "Materi dari dasar, bahasa sederhana",
+      heroCardItem2: "Praktik langsung dengan contoh nyata",
+      heroCardItem3: "Cocok untuk individu dan organisasi",
+      trust1Title: "Praktis dan aplikatif",
+      trust1Desc: "Belajar sambil menghasilkan karya",
+      trust2Title: "Ramah untuk pemula",
+      trust2Desc: "Tidak harus mahir teknologi",
+      trust3Title: "Berorientasi kebutuhan",
+      trust3Desc: "Materi menyesuaikan tujuan peserta",
+      aboutArtSub: "Pelatihan • Pendampingan • Transformasi Digital",
+      aboutKicker: "Tentang LatifSafruddinAI",
+      aboutTitle: "Belajar teknologi dengan cara yang sederhana.",
+      aboutP1: "LatifSafruddinAI merupakan kanal pelatihan AI yang dikembangkan bersama PT Web Digital Marketing. Fokus kami adalah membantu peserta mengenal teknologi AI dan menggunakannya untuk membuat solusi yang relevan dalam aktivitas sehari-hari.",
+      aboutP2: "Pelatihan dirancang fleksibel, dengan pendekatan demonstrasi, praktik, dan pendampingan. Peserta tidak hanya mengenal istilah AI, tetapi juga mencoba membuat hasil kerja sendiri.",
+      aboutTick1: "Materi bertahap",
+      aboutTick2: "Praktik langsung",
+      aboutTick3: "Contoh dunia nyata",
+      aboutTick4: "Fokus hasil karya",
+      aboutBtn: "Kunjungi PT Web Digital Marketing ↗",
+      progKicker: "Pilihan Program",
+      progTitle: "Program pelatihan AI",
+      progDesc: "Pilih topik sesuai kebutuhan. Program dapat disusun untuk kelas umum, sekolah, lembaga, komunitas, maupun pelaku usaha.",
+      c1Title: "Pelatihan Aplikasi & Website AI",
+      c1Desc: "Belajar menyusun konsep, struktur, dan praktik membangun aplikasi serta website modern dengan bantuan AI.",
+      c1Tag: "Aplikasi & Website",
+      c2Title: "Pelatihan Digitalisasi untuk Guru",
+      c2Desc: "Mendukung guru dalam menyiapkan bahan ajar, media pembelajaran interaktif, dan administrasi berbasis digital.",
+      c2Tag: "Guru & Pendidik",
+      c3Title: "Pelatihan Digitalisasi AI Sekolah",
+      c3Desc: "Program transformasi digital sekolah dengan pemanfaatan AI untuk pembelajaran, manajemen, dan inovasi pendidikan.",
+      c3Tag: "Sekolah & Lembaga",
+      c4Title: "Pelatihan AI & Konten Video Desa",
+      c4Desc: "Menerapkan AI untuk produksi konten video, promosi potensi desa, layanan informasi, dan pemberdayaan masyarakat.",
+      c4Tag: "Desa & Komunitas",
+      c5Title: "Modul Pelatihan",
+      c5Desc: "Kumpulan buku, panduan praktis, dan modul pelatihan AI yang dapat dipelajari kapan saja bersama Cerita Kita Publisher.",
+      c5Tag: "Buku & Modul",
+      cardCta: "Kunjungi Website ↗",
+      cardCtaModule: "Lihat Modul ↗",
+      methodKicker: "Metode Pembelajaran",
+      methodTitle: "Dari mengenal hingga bisa menerapkan.",
+      methodDesc: "Alur belajar dibuat sederhana agar peserta dapat mengikuti proses tanpa merasa terbebani.",
+      s1Title: "Kenali",
+      s1Desc: "Memahami konsep AI, manfaat, batasan, dan contoh penggunaannya.",
+      s2Title: "Praktikkan",
+      s2Desc: "Mencoba tools AI dan belajar membuat instruksi atau prompt yang tepat.",
+      s3Title: "Buat Karya",
+      s3Desc: "Menghasilkan konten, dokumen, desain, website, atau proyek sesuai tema.",
+      s4Title: "Terapkan",
+      s4Desc: "Mengevaluasi hasil dan menyusun langkah penerapan dalam aktivitas nyata.",
+      audKicker: "Siapa yang Bisa Bergabung?",
+      audTitle: "AI untuk berbagai kebutuhan.",
+      audDesc: "Terbuka untuk peserta umum. Pengalaman menggunakan AI bukan syarat utama untuk mulai belajar.",
+      a1Title: "Sekolah & Guru",
+      a1Desc: "Pembelajaran dan administrasi",
+      a2Title: "Lembaga",
+      a2Desc: "Produktivitas dan layanan",
+      a3Title: "UMKM",
+      a3Desc: "Konten dan pemasaran",
+      a4Title: "Komunitas & Umum",
+      a4Desc: "Keterampilan digital baru",
+      testiKicker: "Testimoni Peserta",
+      testiTitle: "Cerita & pengalaman mereka.",
+      testiDesc: "Berbagai latar belakang telah merasakan manfaat belajar AI secara praktis untuk mendukung pekerjaan, usaha, dan kreativitas sehari-hari.",
+      t1Text: "\"Materi AI yang diajarkan sangat praktis. Sekarang membuat promosi dan informasi produk toko jadi jauh lebih cepat dan rapi.\"",
+      t2Text: "\"Sangat membantu untuk ide desain dan konten pemasaran batik. AI membuat proses promosi usaha jadi lebih kreatif dan modern.\"",
+      t3Text: "\"Penjelasannya runtut dan mudah diikuti, bahkan bagi generasi senior. AI benar-benar membuka wawasan baru di dunia pendidikan.\"",
+      t3Role: "Mantan Kepala Sekolah",
+      t4Text: "\"Pelatihan ini sangat membantu pendidik dalam menyiapkan bahan ajar, soal, dan media belajar yang lebih menarik untuk siswa.\"",
+      t4Role: "Pendidik",
+      t5Text: "\"Awalnya saya kira AI itu rumit, ternyata mudah dipelajari. Sangat membantu untuk membuat kata-kata promosi dagangan setiap hari.\"",
+      t5Role: "Pedagang",
+      t6Text: "\"Ide konten, skrip video, sampai caption sekarang bisa disiapkan dengan cepat. Waktu produksi konten TikTok jadi jauh lebih efisien.\"",
+      t7Text: "\"Sangat membantu menyusun konsep acara dan skrip MC agar lebih segar dan sesuai kebutuhan klien. Pelatihan yang benar-benar aplikatif.\"",
+      t8Text: "\"Belajar AI sangat menyenangkan dan membantu membuat cerita edukatif serta aktivitas kreatif yang disukai anak-anak.\"",
+      t8Role: "Pendidik Anak",
+      trainerKicker: "Pemateri Pelatihan",
+      trainerSectionTitle: "Belajar langsung bersama praktisi.",
+      trainerSectionDesc: "Dipandu oleh praktisi teknologi, AI, dan digital marketing yang berpengalaman membangun proyek nyata.",
+      trainerBadge: "#BersamaDigitalBerkembang",
+      trainerEyebrow: "Founder & Lead Trainer",
+      trainerBio: "Membantu individu, UMKM, sekolah, komunitas, dan institusi mengubah ide menjadi solusi digital yang nyata melalui teknologi AI, kreativitas, dan strategi yang tepat.",
+      trainerQuote: "\"Teknologi bukan hanya alat, tapi jembatan untuk menciptakan peluang yang lebih besar.\"",
+      stat1: "Aplikasi",
+      stat2: "Website",
+      stat3: "Proyek Digital",
+      stat4: "Buku & Ebook",
+      trainerBtn: "Lihat Profil & Ekosistem ↗",
+      faqKicker: "Pertanyaan Umum",
+      faqTitle: "Hal yang sering ditanyakan.",
+      q1: "Apakah harus memiliki kemampuan teknologi sebelumnya?",
+      ans1: "Tidak. Materi dapat dimulai dari dasar dan dijelaskan secara bertahap. Peserta cukup menyiapkan perangkat dan koneksi internet sesuai kebutuhan kelas.",
+      q2: "Apakah pelatihan bisa untuk sekolah, lembaga, atau kelompok?",
+      ans2: "Bisa. Materi dan contoh praktik dapat disesuaikan dengan kebutuhan sekolah, lembaga, komunitas, UMKM, maupun peserta umum.",
+      q3: "Apakah peserta akan praktik langsung?",
+      ans3: "Ya. Pendekatan pelatihan mengutamakan demonstrasi dan praktik agar peserta dapat mencoba membuat hasil kerja sendiri.",
+      q4: "Bagaimana cara mengetahui jadwal dan biaya pelatihan?",
+      ans4: "Hubungi tim PT Web Digital Marketing melalui WhatsApp. Informasi jadwal, format kelas, materi, dan penawaran akan disampaikan sesuai kebutuhan program.",
+      ctaEyebrow: "Saatnya mulai belajar",
+      ctaTitle: "Siap mengembangkan kemampuan AI?",
+      ctaDesc: "Ceritakan kebutuhan pelatihan Anda. Tim PT Web Digital Marketing siap membantu mendiskusikan topik, format kelas, dan rencana praktik yang sesuai.",
+      ctaBtn: "Hubungi via WhatsApp ↗",
+      footDesc: "Pelatihan AI praktis untuk membantu individu, sekolah, lembaga, UMKM, dan komunitas bertumbuh di era digital.",
+      footOrg: "Diselenggarakan bersama PT Web Digital Marketing.",
+      footContactTitle: "Kontak",
+      footAddrTitle: "Alamat",
+      footWebLink: "Website PT Web Digital Marketing ↗",
+      footRights: "Hak cipta dilindungi.",
+      footTagline: "Belajar AI • Berkarya • Bertumbuh"
+    },
+    en: {
+      pageTitle: "LatifSafruddinAI | Practical AI Training",
+      navAbout: "About",
+      navProgram: "Programs",
+      navTrainer: "Trainer",
+      navMethod: "Learning Method",
+      navTesti: "Testimonials",
+      navContact: "Contact",
+      navCta: "Training Consultation ↗",
+      heroEyebrow: "Learn AI • Create • Grow",
+      heroTitle: "Turn Ideas Into <em>Real Work</em> with AI.",
+      heroDesc: "Practical, easy-to-understand artificial intelligence training designed for immediate application in work, education, business, and personal growth.",
+      heroBtnPrimary: "Start Consultation",
+      heroBtnSecondary: "Explore Programs",
+      heroCardTitle: "Technology that feels close.",
+      heroCardDesc: "We guide participants step by step to understand and apply AI—from the fundamentals to producing meaningful results.",
+      heroCardItem1: "From the basics, in simple language",
+      heroCardItem2: "Hands-on practice with real examples",
+      heroCardItem3: "Ideal for individuals & organizations",
+      trust1Title: "Practical and applicable",
+      trust1Desc: "Learn while building real output",
+      trust2Title: "Beginner-friendly",
+      trust2Desc: "No prior tech expertise required",
+      trust3Title: "Tailored to your needs",
+      trust3Desc: "Curriculum adapts to participant goals",
+      aboutArtSub: "Training • Mentoring • Digital Transformation",
+      aboutKicker: "About LatifSafruddinAI",
+      aboutTitle: "Learning technology the simple way.",
+      aboutP1: "LatifSafruddinAI is an AI training initiative developed in collaboration with PT Web Digital Marketing. Our focus is helping participants understand AI technology and apply it to create relevant solutions in everyday activities.",
+      aboutP2: "Each training session is flexible, combining live demonstrations, hands-on practice, and mentoring. Participants don't just learn AI terms—they build their own work.",
+      aboutTick1: "Step-by-step material",
+      aboutTick2: "Hands-on practice",
+      aboutTick3: "Real-world examples",
+      aboutTick4: "Output-focused",
+      aboutBtn: "Visit PT Web Digital Marketing ↗",
+      progKicker: "Program Options",
+      progTitle: "AI training programs",
+      progDesc: "Choose the topic that fits your needs. Programs can be tailored for public classes, schools, institutions, communities, and businesses.",
+      c1Title: "AI App & Website Training",
+      c1Desc: "Learn to plan concepts, structure pages, and build modern apps and websites with the help of AI.",
+      c1Tag: "Apps & Websites",
+      c2Title: "Digitalization Training for Teachers",
+      c2Desc: "Support teachers in preparing lesson materials, interactive learning media, and digital administration.",
+      c2Tag: "Teachers & Educators",
+      c3Title: "AI School Digitalization Training",
+      c3Desc: "School digital transformation programs leveraging AI for learning, management, and educational innovation.",
+      c3Tag: "Schools & Institutions",
+      c4Title: "AI & Video Content for Villages",
+      c4Desc: "Apply AI for video content production, village promotion, information services, and community empowerment.",
+      c4Tag: "Villages & Communities",
+      c5Title: "Training Modules",
+      c5Desc: "A collection of books, practical guides, and AI training modules available anytime from Cerita Kita Publisher.",
+      c5Tag: "Books & Modules",
+      cardCta: "Visit Website ↗",
+      cardCtaModule: "View Modules ↗",
+      methodKicker: "Learning Method",
+      methodTitle: "From discovery to real application.",
+      methodDesc: "Our learning flow is kept simple so participants can follow along comfortably.",
+      s1Title: "Discover",
+      s1Desc: "Understand AI concepts, benefits, limitations, and real use cases.",
+      s2Title: "Practice",
+      s2Desc: "Try AI tools directly and learn how to craft clear prompts.",
+      s3Title: "Create",
+      s3Desc: "Produce content, documents, designs, websites, or themed projects.",
+      s4Title: "Apply",
+      s4Desc: "Review results and build a practical action plan for daily use.",
+      audKicker: "Who Can Join?",
+      audTitle: "AI for diverse needs.",
+      audDesc: "Open to the general public. Prior experience with AI is not required to get started.",
+      a1Title: "Schools & Teachers",
+      a1Desc: "Learning & administration",
+      a2Title: "Institutions",
+      a2Desc: "Productivity & services",
+      a3Title: "SMEs",
+      a3Desc: "Content & marketing",
+      a4Title: "Communities & Public",
+      a4Desc: "New digital skills",
+      testiKicker: "Testimonials",
+      testiTitle: "Stories & experiences.",
+      testiDesc: "Participants from diverse backgrounds have experienced the benefits of practical AI training for their work, business, and creativity.",
+      t1Text: "\"The AI material taught is very practical. Creating store promotions and product info is now much faster and neater.\"",
+      t2Text: "\"Very helpful for batik design ideas and marketing content. AI makes business promotion much more creative and modern.\"",
+      t3Text: "\"Clear and easy to follow, even for senior educators. AI truly opens up new perspectives in the world of education.\"",
+      t3Role: "Former School Principal",
+      t4Text: "\"This training greatly helps educators prepare teaching materials, quizzes, and more engaging learning media for students.\"",
+      t4Role: "Educator",
+      t5Text: "\"At first I thought AI was complicated, but it's actually easy to learn. Very helpful for writing daily promotional copy.\"",
+      t5Role: "Merchant",
+      t6Text: "\"Content ideas, video scripts, and captions can now be prepared quickly. TikTok content production is so much more efficient.\"",
+      t7Text: "\"Great for drafting event concepts and MC scripts that feel fresh and tailored to client needs. Truly practical training.\"",
+      t8Text: "\"Learning AI is so enjoyable and helps me create educational stories and creative activities that children love.\"",
+      t8Role: "Early Childhood Educator",
+      trainerKicker: "Lead Trainer",
+      trainerSectionTitle: "Learn directly from a practitioner.",
+      trainerSectionDesc: "Guided by a technology, AI, and digital marketing practitioner experienced in building real-world projects.",
+      trainerBadge: "#GrowDigitalTogether",
+      trainerEyebrow: "Founder & Lead Trainer",
+      trainerBio: "Helping individuals, SMEs, schools, communities, and institutions turn ideas into real digital solutions through AI technology, creativity, and the right strategy.",
+      trainerQuote: "\"Technology is not just a tool, but a bridge to creating bigger opportunities.\"",
+      stat1: "Apps",
+      stat2: "Websites",
+      stat3: "Digital Projects",
+      stat4: "Books & Ebooks",
+      trainerBtn: "View Profile & Ecosystem ↗",
+      faqKicker: "FAQ",
+      faqTitle: "Frequently asked questions.",
+      q1: "Do I need prior technical skills?",
+      ans1: "No. Lessons start from the basics and are explained step by step. You only need a device and an internet connection as required for the class.",
+      q2: "Can training be arranged for schools, institutions, or groups?",
+      ans2: "Yes. Topics and practical exercises can be customized for schools, institutions, communities, SMEs, or general participants.",
+      q3: "Will participants practice directly?",
+      ans3: "Yes. Our approach prioritizes live demonstrations and hands-on practice so participants leave with their own work.",
+      q4: "How do I check schedules and pricing?",
+      ans4: "Contact the PT Web Digital Marketing team via WhatsApp. Schedules, class formats, syllabus, and quotes will be shared based on your needs.",
+      ctaEyebrow: "Time to start learning",
+      ctaTitle: "Ready to build your AI skills?",
+      ctaDesc: "Tell us about your training needs. The PT Web Digital Marketing team is ready to help plan the right topic, format, and hands-on session.",
+      ctaBtn: "Chat on WhatsApp ↗",
+      footDesc: "Practical AI training to help individuals, schools, institutions, SMEs, and communities grow in the digital era.",
+      footOrg: "Organized in collaboration with PT Web Digital Marketing.",
+      footContactTitle: "Contact",
+      footAddrTitle: "Address",
+      footWebLink: "PT Web Digital Marketing Website ↗",
+      footRights: "All rights reserved.",
+      footTagline: "Learn AI • Create • Grow"
     }
+  };
 
-    // Theme Toggle Functionality
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+  // Terapkan bahasa
+  function setLanguage(lang) {
+    const dict = translations[lang] || translations.id;
+    document.documentElement.lang = lang;
+    document.title = dict.pageTitle;
 
-    function toggleTheme() {
-        if (document.documentElement.classList.contains('dark')) {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('theme', 'light');
-        } else {
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('theme', 'dark');
-        }
-    }
-
-    if(themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
-    if(themeToggleMobileBtn) themeToggleMobileBtn.addEventListener('click', toggleTheme);
-
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    if(mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('open');
-        });
-
-        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-        mobileNavLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.remove('open');
-            });
-        });
-    }
-
-    // Custom Modal Management
-    let modalActionCallback = null;
-
-    function showModal(title, message, showInput = false, submitText = "Mengerti", callback = null) {
-        const modal = document.getElementById('custom-modal');
-        const container = document.getElementById('modal-container');
-        const titleEl = document.getElementById('modal-title');
-        const msgEl = document.getElementById('modal-message');
-        const inputContainer = document.getElementById('modal-input-container');
-        const inputField = document.getElementById('modal-password-input');
-        const submitBtn = document.getElementById('modal-submit-btn');
-        const cancelBtn = document.getElementById('modal-cancel-btn');
-
-        titleEl.innerText = title;
-        msgEl.innerText = message;
-        inputField.value = '';
-
-        if (showInput) {
-            inputContainer.classList.remove('hidden');
-            cancelBtn.classList.remove('hidden');
-        } else {
-            inputContainer.classList.add('hidden');
-            cancelBtn.classList.add('hidden');
-        }
-
-        submitBtn.innerText = submitText;
-        modalActionCallback = callback;
-
-        modal.classList.remove('hidden');
-        setTimeout(() => {
-            modal.classList.remove('opacity-0');
-            container.classList.remove('scale-95');
-            container.classList.add('scale-100');
-            if(showInput) inputField.focus();
-        }, 10);
-    }
-
-    function closeModal() {
-        const modal = document.getElementById('custom-modal');
-        const container = document.getElementById('modal-container');
-        modal.classList.add('opacity-0');
-        container.classList.remove('scale-100');
-        container.classList.add('scale-95');
-        setTimeout(() => {
-            modal.classList.add('hidden');
-            modalActionCallback = null;
-        }, 300);
-    }
-
-    function modalSubmitAction() {
-        if (modalActionCallback) {
-            modalActionCallback();
-        } else {
-            closeModal();
-        }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-        setLanguage(currentLanguage);
-        initProfileSlider();
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n-html');
+      if (dict[key]) el.innerHTML = dict[key];
     });
 
-    // Profile Slider Functionality
-    let currentProfileIndex = 0;
-    let profileSlideTimer = null;
+    document.getElementById('btnID').classList.toggle('active', lang === 'id');
+    document.getElementById('btnEN').classList.toggle('active', lang === 'en');
+    try { localStorage.setItem('lsai_lang', lang); } catch (e) {}
+  }
 
-    function initProfileSlider() {
-        const dotsContainer = document.getElementById('profile-dots');
-        const slides = document.querySelectorAll('.profile-slide');
-        if (!dotsContainer || slides.length === 0) return;
-        
-        dotsContainer.innerHTML = '';
-        slides.forEach((_, idx) => {
-            const dot = document.createElement('button');
-            dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'bg-blue-400 w-5' : 'bg-white/40 hover:bg-white/70'}`;
-            dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
-            dot.onclick = () => goToProfileSlide(idx);
-            dotsContainer.appendChild(dot);
-        });
+  // Terapkan mode gelap / terang
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const icon = document.getElementById('themeIcon');
+    if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+    try { localStorage.setItem('lsai_theme', theme); } catch (e) {}
+  }
 
-        startProfileSlideTimer();
-    }
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  }
 
-    function showProfileSlide(index) {
-        const slides = document.querySelectorAll('.profile-slide');
-        if (slides.length === 0) return;
-        
-        if (index < 0) currentProfileIndex = slides.length - 1;
-        else if (index >= slides.length) currentProfileIndex = 0;
-        else currentProfileIndex = index;
+  // Inisialisasi saat halaman dimuat
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('#navLinks a').forEach(a =>
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'))
+  );
 
-        slides.forEach((slide, idx) => {
-            if (idx === currentProfileIndex) {
-                slide.classList.remove('opacity-0', 'z-0');
-                slide.classList.add('opacity-100', 'z-10');
-            } else {
-                slide.classList.remove('opacity-100', 'z-10');
-                slide.classList.add('opacity-0', 'z-0');
-            }
-        });
-
-        const dotsContainer = document.getElementById('profile-dots');
-        if (dotsContainer) {
-            const dots = dotsContainer.children;
-            Array.from(dots).forEach((dot, idx) => {
-                if (idx === currentProfileIndex) {
-                    dot.className = 'w-5 h-2 rounded-full bg-blue-400 transition-all duration-300';
-                } else {
-                    dot.className = 'w-2 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300';
-                }
-            });
-        }
-    }
-
-    function changeProfileSlide(direction) {
-        showProfileSlide(currentProfileIndex + direction);
-        resetProfileSlideTimer();
-    }
-
-    function goToProfileSlide(index) {
-        showProfileSlide(index);
-        resetProfileSlideTimer();
-    }
-
-    function startProfileSlideTimer() {
-        if (profileSlideTimer) clearInterval(profileSlideTimer);
-        profileSlideTimer = setInterval(() => {
-            showProfileSlide(currentProfileIndex + 1);
-        }, 3500);
-    }
-
-    function resetProfileSlideTimer() {
-        startProfileSlideTimer();
-    }
+  try {
+    const savedTheme = localStorage.getItem('lsai_theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+    const savedLang = localStorage.getItem('lsai_lang');
+    if (savedLang === 'en' || savedLang === 'id') setLanguage(savedLang);
+  } catch (e) {}
 </script>
-
 </body>
 </html>
